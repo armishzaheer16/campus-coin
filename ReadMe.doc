@@ -1,0 +1,103 @@
+================================================================================
+CAMPUS COIN - SMART SPENDING STUDENT STYLE
+Theme: NextGen BudgetBee | Category: End-to-End Web Solutions
+Competition: TechWiz 7 (Aptech Limited)
+Submission Deliverable: ReadMe.doc
+================================================================================
+
+1. PROJECT OVERVIEW
+--------------------------------------------------------------------------------
+Project Name: Campus Coin
+Theme: NextGen BudgetBee
+Category: End-to-End Web Solutions
+Version: 1.0 (Production Release)
+
+Campus Coin is a full-stack, student-first personal finance and expense 
+management web platform tailored to college and university students. It solves
+the mismatch between complex commercial banking tools and student realities 
+(irregular income, hostel rent, canteens, textbooks, and transit passes).
+
+Key Features Implemented:
+- Quick Transaction Logging with Real-Time AI Auto-Categorization
+- Machine Learning Feedback Loop: Learns from student manual overrides
+- Category Management ('Manage Own Categories' for Income & Expense)
+- Personalized Dashboard with Executive Balance, Burn Rate & Top Category
+- Budget vs. Actual Consumption Meters with Progressive Alerts (80% & 100%)
+- 6-Month Income vs. Expense Trend Visualizations (Chart.js 4.4)
+- Weekly Spending Velocity & Linear Regression Next-Month Forecasting
+- Bulk CSV Import with AI Batch Categorization Preview
+- Anomaly & Outlier Detection (>2.5x Mean Average flags)
+- AI Financial Coach with Monthly Narrative Summaries & Insight History
+- Pinned Tips & Financial Bookmarks Hub
+- Dedicated Administrator Control Panel (Categories, Users, Announcements)
+- Full Accessibility Suite: WCAG Dark/Light Mode + Scalable Font Resizer
+- Comprehensive Interactive Application Sitemap (SRS Page 15 Compliance)
+- Instant Client-Side PDF Report Generator (html2pdf)
+
+
+2. PROJECT DELIVERABLES INCLUDED
+--------------------------------------------------------------------------------
+1. index.html                   - Master Web Application (Responsive, Single-Page App)
+2. Campus-coin.html             - Application Mirror
+3. CampusCoin_Database.sql      - Full SQL DDL & DML Schema with Seed Data (MySQL/MariaDB)
+4. sample_student_transactions.csv - Ready-to-import CSV test file
+5. campus_coin_logo.jpg         - High-resolution NextGen BudgetBee Mascot Logo
+6. PROJECT_REPORT.md            - Complete Technical Project Documentation & DFDs
+7. ReadMe.doc                   - This Project Submission and Assumption Document
+
+
+3. MANDATORY INSTALLATION & EXECUTION INSTRUCTIONS
+--------------------------------------------------------------------------------
+Option 1: Instant Zero-Install Launch (Recommended for Judges)
+- Double-click `index.html` or open it with Google Chrome, Microsoft Edge, or Firefox.
+- The web app runs instantly in the browser without any setup, preloaded with 
+  Alex Chen's realistic student dataset, dark mode, and interactive Chart.js graphs.
+
+Option 2: Running via Local Web Server
+- Open terminal in project folder:
+  - Python:   python -m http.server 8000
+  - Node.js:  npx serve .
+- Navigate to: http://localhost:8000 in your browser.
+
+Option 3: Relational Database Setup (MySQL 8.0+)
+- Open MySQL shell or phpMyAdmin and execute:
+  SOURCE CampusCoin_Database.sql;
+- Creates database `campus_coin_db` with all tables, constraints, foreign keys, 
+  analytics views, and test seed records.
+
+
+4. MANDATORY USER CREDENTIALS FOR EVALUATION
+--------------------------------------------------------------------------------
++-------------------+----------------------------+--------------+---------------------------------------+
+| User Type         | Login Email / Username     | Password     | Access Scope                          |
++-------------------+----------------------------+--------------+---------------------------------------+
+| Student User      | student@campuscoin.edu     | Student@123  | Student Dashboard, Logging, CSV,      |
+|                   |                            |              | Budget Goals, AI Coach, PDF Reports   |
++-------------------+----------------------------+--------------+---------------------------------------+
+| Student User 2    | sara.k@campuscoin.edu      | Student@123  | Secondary student account for         |
+|                   |                            |              | multi-user testing                    |
++-------------------+----------------------------+--------------+---------------------------------------+
+| Administrator     | admin@campuscoin.edu       | Admin@123    | Admin Portal: System default cats,    |
+|                   |                            |              | global announcements, user accounts   |
++-------------------+----------------------------+--------------+---------------------------------------+
+
+* Quick Switch Note: Evaluators can also use the "Role Switcher" dropdown in the 
+  top accessibility bar to toggle instantly between Student and Admin views.
+
+
+5. ASSUMPTIONS MADE
+--------------------------------------------------------------------------------
+1. Non-Banking Scope: As stipulated in Section 1.5 of the SRS, no live banking 
+   APIs (Plaid, Stripe, etc.) are integrated to safeguard student privacy and avoid 
+   subscription fees. Manual logging and CSV bulk import serve as the entry points.
+2. Advisory AI Nature: All AI-driven suggestions and monthly narrative advice 
+   are strictly advisory and non-binding. Students retain full control to override.
+3. Hybrid Persistence: The project provides both a complete SQL schema 
+   (`CampusCoin_Database.sql`) for server-side relational deployments and reactive 
+   LocalStorage persistence for instantaneous, zero-configuration browser testing.
+4. Anomaly Threshold: Spending transactions exceeding 2.5x the student's historical 
+   average are automatically flagged with an anomaly badge for student review.
+
+================================================================================
+Aptech Limited - TechWiz 7 International Championship
+================================================================================

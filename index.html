@@ -1,0 +1,3442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- ==========================================================================
+       CAMPUS COIN - NEXTGEN BUDGETBEE
+       Category: End-to-End Web Solutions | TechWiz 7 Project Solution
+       Theme: NextGen BudgetBee (Smart Spending Student Style)
+       ========================================================================== -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Coin — NextGen BudgetBee | Smart Spending Student Style</title>
+    <meta name="description" content="Campus Coin: Next-Generation student budget and expense tracker with AI categorization, dynamic honeybee aesthetics, customizable banner sizes, real-time alerts, and analytics.">
+
+    <!-- Google Fonts: Outfit (Brand & Headings) and Plus Jakarta Sans (Clean Body Typography) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5.3.3 CSS Framework -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- FontAwesome 6.5.1 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Chart.js 4.4.2 for Interactive Data Visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+    
+    <!-- Canvas Confetti for Milestone Celebrations -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    
+    <!-- html2pdf.js for Instant Student Financial Statement PDF Export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <!-- ==========================================================================
+       CUSTOM CSS & BEE THEME DESIGN SYSTEM (LIGHT & DARK ACCESSIBILITY)
+       ========================================================================== -->
+    <style>
+        /* --------------------------------------------------------------------------
+           1. ROOT DESIGN TOKENS (BUDGETBEE BRAND PALETTE)
+           -------------------------------------------------------------------------- */
+        :root {
+            /* Brand Honey & Amber Accents */
+            --bee-gold: #f59e0b;
+            --bee-amber: #d97706;
+            --bee-honey-light: #fef3c7;
+            --bee-honey-glow: rgba(245, 158, 11, 0.28);
+            
+            /* Dark Charcoal / Hive Slate Tokens */
+            --hive-dark-bg: #0b0f19;
+            --hive-card-bg: #141c2e;
+            --hive-card-border: #23314e;
+            --hive-text-main: #f8fafc;
+            --hive-text-sub: #94a3b8;
+            
+            /* Light Theme Tokens */
+            --light-body-bg: #f8fafc;
+            --light-card-bg: #ffffff;
+            --light-card-border: #e2e8f0;
+            --light-text-main: #0f172a;
+            --light-text-sub: #64748b;
+            
+            /* Status Indicators */
+            --status-success: #10b981;
+            --status-danger: #ef4444;
+            --status-info: #0ea5e9;
+            --status-purple: #8b5cf6;
+
+            /* Typography & Borders */
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 22px;
+            --transition-smooth: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* --------------------------------------------------------------------------
+           2. GLOBAL BODY & ACCESSIBILITY RESIZING
+           -------------------------------------------------------------------------- */
+        body {
+            font-family: var(--font-body);
+            background-color: var(--light-body-bg);
+            color: var(--light-text-main);
+            transition: var(--transition-smooth);
+            min-height: 100vh;
+            font-size: 16px;
+            overflow-x: hidden;
+        }
+
+        /* Dark Theme Accessibility Override */
+        body.dark-theme {
+            background-color: var(--hive-dark-bg);
+            color: var(--hive-text-main);
+        }
+
+        body.dark-theme .card-bee {
+            background-color: var(--hive-card-bg);
+            border-color: var(--hive-card-border);
+            color: var(--hive-text-main);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        body.dark-theme .navbar-custom {
+            background-color: rgba(15, 23, 42, 0.95);
+            border-bottom-color: #1e293b;
+        }
+
+        body.dark-theme .bg-surface-custom {
+            background-color: #111827 !important;
+            border-color: #1f2937 !important;
+            color: #e2e8f0;
+        }
+
+        body.dark-theme .table {
+            color: #f1f5f9;
+            --bs-table-bg: var(--hive-card-bg);
+            --bs-table-hover-bg: #1e293b;
+        }
+
+        body.dark-theme .table thead th {
+            background-color: #1b253b;
+            color: #94a3b8;
+            border-color: #2b3954;
+        }
+
+        body.dark-theme .form-control,
+        body.dark-theme .form-select,
+        body.dark-theme .modal-content {
+            background-color: #182238;
+            border-color: #2c3a57;
+            color: #ffffff;
+        }
+
+        body.dark-theme .form-control:focus,
+        body.dark-theme .form-select:focus {
+            background-color: #1e2b47;
+            border-color: var(--bee-gold);
+            color: #ffffff;
+            box-shadow: 0 0 0 0.25rem var(--bee-honey-glow);
+        }
+
+        body.dark-theme .text-sub-custom {
+            color: var(--hive-text-sub) !important;
+        }
+
+        .text-sub-custom {
+            color: var(--light-text-sub) !important;
+        }
+
+        /* --------------------------------------------------------------------------
+           3. NAVBAR & BRANDING
+           -------------------------------------------------------------------------- */
+        .navbar-custom {
+            background-color: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+            padding: 0.65rem 1.5rem;
+            z-index: 1040;
+            transition: var(--transition-smooth);
+        }
+
+        .navbar-brand {
+            font-family: var(--font-display);
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-mascot-img {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--bee-gold);
+            box-shadow: 0 0 12px var(--bee-honey-glow);
+            transition: transform 0.3s ease;
+        }
+
+        .brand-mascot-img:hover {
+            transform: rotate(12deg) scale(1.08);
+        }
+
+        .nav-pills .nav-link {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: inherit;
+            border-radius: var(--radius-md);
+            padding: 0.5rem 0.95rem;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-pills .nav-link:hover {
+            background: rgba(245, 158, 11, 0.12);
+            color: var(--bee-gold);
+        }
+
+        .nav-pills .nav-link.active {
+            background: var(--bee-gold);
+            color: #000000;
+            font-weight: 700;
+            box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+        }
+
+        /* --------------------------------------------------------------------------
+           4. DYNAMIC & CHANGEABLE HERO BANNER WITH SIZES (REQUESTED FEATURE)
+           -------------------------------------------------------------------------- */
+        .hero-banner-bee {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+            transition: var(--transition-smooth);
+            color: #ffffff;
+        }
+
+        /* Banner Size Classes */
+        .hero-banner-bee.banner-compact {
+            padding: 1.25rem 1.75rem;
+        }
+        .hero-banner-bee.banner-compact .banner-lead {
+            font-size: 0.88rem;
+            margin-bottom: 0.6rem !important;
+        }
+        .hero-banner-bee.banner-compact .banner-mascot {
+            max-height: 85px;
+        }
+
+        .hero-banner-bee.banner-standard {
+            padding: 2.25rem 2.25rem;
+        }
+        .hero-banner-bee.banner-standard .banner-lead {
+            font-size: 1rem;
+            margin-bottom: 1rem !important;
+        }
+        .hero-banner-bee.banner-standard .banner-mascot {
+            max-height: 140px;
+        }
+
+        .hero-banner-bee.banner-heroic {
+            padding: 3.5rem 2.5rem;
+        }
+        .hero-banner-bee.banner-heroic .banner-lead {
+            font-size: 1.15rem;
+            margin-bottom: 1.5rem !important;
+        }
+        .hero-banner-bee.banner-heroic .banner-mascot {
+            max-height: 190px;
+        }
+
+        /* Banner Themes */
+        .banner-theme-hive {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #78350f 100%);
+        }
+        .banner-theme-sunset {
+            background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 45%, #b45309 100%);
+        }
+        .banner-theme-forest {
+            background: linear-gradient(135deg, #064e3b 0%, #065f46 45%, #1e293b 100%);
+        }
+        .banner-theme-cyber {
+            background: linear-gradient(135deg, #111827 0%, #312e81 60%, #ea580c 100%);
+        }
+
+        .hero-banner-bee::after {
+            content: '';
+            position: absolute;
+            right: -60px;
+            bottom: -60px;
+            width: 280px;
+            height: 280px;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.28) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        /* --------------------------------------------------------------------------
+           5. CARDS & WIDGETS
+           -------------------------------------------------------------------------- */
+        .card-bee {
+            background: var(--light-card-bg);
+            border: 1px solid var(--light-card-border);
+            border-radius: var(--radius-lg);
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+            transition: var(--transition-smooth);
+        }
+
+        .card-bee:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px -4px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Honeycomb Stat Badges */
+        .stat-icon-wrapper {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            transition: transform 0.25s ease;
+        }
+
+        .card-bee:hover .stat-icon-wrapper {
+            transform: scale(1.1);
+        }
+
+        .stat-icon-income { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+        .stat-icon-expense { background: rgba(239, 68, 68, 0.15); color: #ef4444; }
+        .stat-icon-balance { background: rgba(14, 165, 233, 0.15); color: #0ea5e9; }
+        .stat-icon-goal { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+
+        /* AI Glowing Badges */
+        .ai-pill-tag {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(139, 92, 246, 0.2));
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            border-radius: 20px;
+            padding: 3px 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Anomaly & Outlier Badge */
+        .outlier-flag {
+            background-color: #fee2e2;
+            color: #991b1b;
+            font-size: 0.72rem;
+            padding: 2px 7px;
+            border-radius: 6px;
+            font-weight: 700;
+            display: inline-block;
+        }
+        body.dark-theme .outlier-flag {
+            background-color: #450a0a;
+            color: #fca5a5;
+        }
+
+        /* --------------------------------------------------------------------------
+           6. BUTTONS & UI CONTROLS
+           -------------------------------------------------------------------------- */
+        .btn-bee-primary {
+            background-color: var(--bee-gold);
+            color: #0f172a;
+            font-weight: 700;
+            border: none;
+            border-radius: var(--radius-md);
+            padding: 0.55rem 1.25rem;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-bee-primary:hover {
+            background-color: var(--bee-amber);
+            color: #ffffff;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(245, 158, 11, 0.35);
+        }
+
+        .btn-bee-outline {
+            border: 1.5px solid var(--bee-gold);
+            color: var(--bee-gold);
+            background: transparent;
+            font-weight: 600;
+            border-radius: var(--radius-md);
+            transition: var(--transition-smooth);
+        }
+
+        .btn-bee-outline:hover {
+            background: var(--bee-gold);
+            color: #000000;
+        }
+
+        /* Quick Log Buttons */
+        .btn-quick-inc {
+            background-color: #ecfdf5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            padding: 10px;
+            width: 100%;
+            transition: var(--transition-smooth);
+        }
+        .btn-quick-inc:hover {
+            background-color: #d1fae5;
+            transform: translateY(-2px);
+        }
+        body.dark-theme .btn-quick-inc {
+            background-color: #064e3b;
+            color: #a7f3d0;
+            border-color: #047857;
+        }
+
+        .btn-quick-exp {
+            background-color: #fef2f2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            padding: 10px;
+            width: 100%;
+            transition: var(--transition-smooth);
+        }
+        .btn-quick-exp:hover {
+            background-color: #fee2e2;
+            transform: translateY(-2px);
+        }
+        body.dark-theme .btn-quick-exp {
+            background-color: #7f1d1d;
+            color: #fecaca;
+            border-color: #b91c1c;
+        }
+
+        /* Interactive Sitemap Nodes */
+        .sitemap-flow-box {
+            border: 1.5px dashed var(--bee-gold);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            background: rgba(245, 158, 11, 0.05);
+            transition: var(--transition-smooth);
+        }
+        .sitemap-flow-box:hover {
+            background: rgba(245, 158, 11, 0.15);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================================================
+       SECTION 1: TOP ACCESSIBILITY & TOURNAMENT DEMO BAR
+       - Contains Dark/Light Mode Switcher
+       - Scalable Text Sizer (A-, A, A+)
+       - Role Switcher (Student vs. Administrator)
+       ========================================================================== -->
+    <div class="bg-dark text-white py-1 px-3 d-flex justify-content-between align-items-center small border-bottom border-secondary">
+        <div class="d-flex align-items-center gap-3">
+            <span class="badge bg-warning text-dark fw-bold"><i class="fa-solid fa-trophy me-1"></i>TechWiz 7 Project</span>
+            <span class="d-none d-md-inline text-secondary">|</span>
+            <span class="d-none d-md-inline text-light"><i class="fa-solid fa-brands fa-hive text-warning me-1"></i>Theme: <strong>NextGen BudgetBee</strong></span>
+            <span class="d-none d-lg-inline text-secondary">|</span>
+            <span class="d-none d-lg-inline text-warning"><i class="fa-solid fa-file-lines me-1"></i>SRS v1.0 Compliant</span>
+        </div>
+
+        <div class="d-flex align-items-center gap-3">
+            <!-- Accessibility: Font Size Adjusters -->
+            <div class="d-flex align-items-center gap-1 bg-secondary bg-opacity-25 px-2 py-0 rounded">
+                <span class="me-1 text-secondary" style="font-size: 0.75rem;">Text:</span>
+                <button class="btn btn-sm btn-link text-white p-0 text-decoration-none fw-bold" id="btnTextDec" title="Decrease font size">A-</button>
+                <button class="btn btn-sm btn-link text-warning p-0 text-decoration-none fw-bold" id="btnTextReset" title="Reset font size">A</button>
+                <button class="btn btn-sm btn-link text-white p-0 text-decoration-none fw-bold" id="btnTextInc" title="Increase font size">A+</button>
+            </div>
+
+            <!-- Accessibility: Dark/Light Mode Toggle -->
+            <button class="btn btn-sm btn-outline-warning py-0 px-2 rounded-pill fw-bold" id="btnThemeToggle" title="Toggle Theme">
+                <i class="fa-solid fa-moon me-1" id="themeModeIcon"></i> <span id="themeModeText">Dark</span>
+            </button>
+
+            <!-- Role Selector: Student vs Admin Direct Access -->
+            <div class="dropdown">
+                <button class="btn btn-sm btn-warning py-0 px-2 rounded-pill fw-bold dropdown-toggle" data-bs-toggle="dropdown" id="roleDropdownBtn">
+                    <i class="fa-solid fa-user-circle me-1"></i> <span id="currentRoleTitle">Student View</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end shadow">
+                    <li><h6 class="dropdown-header">Switch Simulated Role</h6></li>
+                    <li><a class="dropdown-item" href="#" onclick="switchUserRole('student')"><i class="fa-solid fa-user-graduate text-primary me-2"></i>Student (Alex Chen)</a></li>
+                    <li><a class="dropdown-item" href="#" onclick="switchUserRole('admin')"><i class="fa-solid fa-user-gear text-warning me-2"></i>Administrator (TechWiz Admin)</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item text-danger" href="#" onclick="restoreDefaultTestData()"><i class="fa-solid fa-arrows-rotate me-2"></i>Reset Default Demo Data</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+       SECTION 2: PRIMARY NAVIGATION BAR
+       - Brand Emblem (Campus Coin NextGen BudgetBee Mascot)
+       - Feature Navigation Tabs: Dashboard, Transactions, Categories, Reports,
+         Smart Budget, AI Coach, Pinned Tips, Admin Panel
+       - Quick Log Action Button
+       ========================================================================== -->
+    <nav class="navbar navbar-expand-xl navbar-custom sticky-top">
+        <div class="container-fluid">
+            <!-- Brand Logo & Motto -->
+            <a class="navbar-brand text-decoration-none text-reset" href="#dashboard" onclick="switchTab('dashboard')">
+                <img src="./campus_coin_logo.jpg" alt="Campus Coin Bee Mascot" class="brand-mascot-img" onerror="this.src='https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=80&q=80'">
+                <div>
+                    <div class="lh-1 text-warning fs-5 fw-bold">Campus Coin</div>
+                    <div style="font-size: 0.65rem; letter-spacing: 1px;" class="text-sub-custom fw-semibold">SMART SPENDING STUDENT STYLE</div>
+                </div>
+            </a>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navCollapseMenu">
+                <i class="fa-solid fa-bars fs-4 text-warning"></i>
+            </button>
+
+            <!-- Navigation Links -->
+            <div class="collapse navbar-collapse" id="navCollapseMenu">
+                <ul class="nav nav-pills mx-auto my-2 my-xl-0 gap-1" id="mainTabNavList">
+                    <li class="nav-item">
+                        <a class="nav-link active" id="tablink-dashboard" href="#dashboard" onclick="switchTab('dashboard')">
+                            <i class="fa-solid fa-chart-pie me-1"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="tablink-transactions" href="#transactions" onclick="switchTab('transactions')">
+                            <i class="fa-solid fa-receipt me-1"></i> Transactions
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="tablink-categories" href="#categories" onclick="switchTab('categories')">
+                            <i class="fa-solid fa-tags me-1"></i> Categories
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="tablink-reports" href="#reports" onclick="switchTab('reports')">
+                            <i class="fa-solid fa-chart-line me-1"></i> Reports & Analytics
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="tablink-budgets" href="#budgets" onclick="switchTab('budgets')">
+                            <i class="fa-solid fa-bullseye me-1"></i> Smart Budget
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="tablink-ai-insights" href="#ai-insights" onclick="switchTab('ai-insights')">
+                            <i class="fa-solid fa-robot text-warning me-1"></i> AI Insights
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="tablink-bookmarks" href="#bookmarks" onclick="switchTab('bookmarks')">
+                            <i class="fa-solid fa-bookmark me-1"></i> Pinned Tips
+                            <span class="badge bg-warning text-dark ms-1 rounded-pill" id="badgePinnedCount">2</span>
+                        </a>
+                    </li>
+                    <li class="nav-item admin-tab-item" style="display: none;">
+                        <a class="nav-link text-warning fw-bold" id="tablink-admin" href="#admin" onclick="switchTab('admin')">
+                            <i class="fa-solid fa-shield-halved me-1"></i> Admin Panel
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- Header Actions: Quick Add Transaction & User Profile Modal -->
+                <div class="d-flex align-items-center gap-2 mt-2 mt-xl-0">
+                    <button class="btn btn-bee-primary btn-sm rounded-pill d-flex align-items-center gap-1 shadow-sm" data-bs-toggle="modal" data-bs-target="#modalLogTransaction">
+                        <i class="fa-solid fa-plus-circle"></i> <span>Quick Log</span>
+                    </button>
+
+                    <div class="dropdown">
+                        <button class="btn btn-outline-secondary btn-sm rounded-pill dropdown-toggle d-flex align-items-center gap-1" data-bs-toggle="dropdown">
+                            <i class="fa-solid fa-circle-user text-warning fs-6"></i>
+                            <span id="labelNavUserName" class="fw-semibold small">Alex Chen</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow">
+                            <li><h6 class="dropdown-header">Logged in as Student</h6></li>
+                            <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#modalStudentProfile"><i class="fa-solid fa-id-card me-2 text-primary"></i>Edit Profile</a></li>
+                            <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#modalBannerCustomizer"><i class="fa-solid fa-palette me-2 text-warning"></i>Customize Banner</a></li>
+                            <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#modalInteractiveSitemap"><i class="fa-solid fa-sitemap me-2 text-success"></i>Interactive Sitemap</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="#" onclick="signOutCurrentUser()"><i class="fa-solid fa-right-from-bracket me-2"></i>Sign Out</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==========================================================================
+       SECTION 3: BREADCRUMBS & REAL-TIME SYSTEM TELEMETRY STRIP
+       ========================================================================== -->
+    <div class="container-fluid px-4 py-2 border-bottom small d-flex justify-content-between align-items-center text-sub-custom">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="#dashboard" onclick="switchTab('dashboard')" class="text-decoration-none text-warning"><i class="fa-solid fa-house me-1"></i>Campus Coin</a></li>
+                <li class="breadcrumb-item active" id="breadcrumbCurrentTab" aria-current="page">Dashboard</li>
+            </ol>
+        </nav>
+        <div class="d-none d-sm-flex align-items-center gap-2">
+            <span class="badge bg-success bg-opacity-10 text-success border border-success"><i class="fa-solid fa-database me-1"></i>LocalStorage Synced</span>
+            <span id="telemetryDateDisplay" class="small"></span>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+       SECTION 4: MAIN INTERACTIVE APPLICATION BODY
+       ========================================================================== -->
+    <div class="container-fluid px-4 py-4" id="mainContainer">
+
+        <!-- SYSTEM-WIDE ANNOUNCEMENT BANNER (Broadcasted by System Administrator) -->
+        <div id="bannerAnnouncementContainer" class="mb-4"></div>
+
+        <!-- REAL-TIME BUDGET CONSUMPTION ALERT BANNER -->
+        <div id="bannerBudgetAlertContainer" class="mb-4"></div>
+
+        <!-- =====================================================================
+           VIEW 1: PERSONALIZED DASHBOARD
+           Features:
+           - Changeable Hero Banner with Size Controls (Compact / Standard / Heroic)
+             and Theme Presets
+           - Executive Metric Cards (Income, Expense, Balance, Savings Target)
+           - Real-time Budget vs Actual Consumption Progress Meter
+           - AI Monthly Spending Insight Observation & Actionable Tip
+           - Month's Top Category Breakdown with Interactive Donut Chart
+           - Quick Log Shortcut Buttons (Income / Expense)
+           - Recent Transactions Feed
+           ===================================================================== -->
+        <section id="pane-dashboard" class="app-pane">
+            
+            <!-- -----------------------------------------------------------------
+               CHANGEABLE BANNER WITH SIZES & THEMES (EXPLICIT USER REQUIREMENT)
+               ----------------------------------------------------------------- -->
+            <div id="dynamicHeroBanner" class="hero-banner-bee banner-standard banner-theme-hive mb-4">
+                <div class="row align-items-center">
+                    <div class="col-lg-8">
+                        <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                            <span class="badge bg-warning text-dark fw-bold px-3 py-1 rounded-pill"><i class="fa-solid fa-hive me-1"></i>NextGen BudgetBee</span>
+                            <span class="ai-pill-tag text-light"><i class="fa-solid fa-wand-magic-sparkles text-warning"></i> AI Financial Intelligence</span>
+                            
+                            <!-- Banner Size Changer Controls (Inline Switcher) -->
+                            <div class="btn-group btn-group-sm ms-auto ms-sm-0 bg-dark bg-opacity-50 p-1 rounded-pill" role="group">
+                                <button type="button" class="btn btn-sm btn-outline-warning py-0 px-2 rounded-pill fw-bold" onclick="setBannerSize('banner-compact')" title="Compact Banner View">Compact</button>
+                                <button type="button" class="btn btn-sm btn-warning py-0 px-2 rounded-pill fw-bold text-dark" onclick="setBannerSize('banner-standard')" title="Standard Banner View">Standard</button>
+                                <button type="button" class="btn btn-sm btn-outline-warning py-0 px-2 rounded-pill fw-bold" onclick="setBannerSize('banner-heroic')" title="Expanded Heroic Banner View">Heroic</button>
+                            </div>
+                        </div>
+
+                        <h2 class="fw-bold mb-1" id="bannerGreetingHeading">Good Day, Alex! 🐝</h2>
+                        <p class="text-light opacity-90 banner-lead" id="bannerSubHeading">
+                            You're in your <strong>Sophomore Year</strong>. Tracking student canteen meals, hostel rent, textbooks, and monthly allowances.
+                        </p>
+
+                        <!-- Banner Quick Actions -->
+                        <div class="d-flex flex-wrap gap-2">
+                            <button class="btn btn-warning fw-bold btn-sm rounded-pill shadow-sm" data-bs-toggle="modal" data-bs-target="#modalLogTransaction">
+                                <i class="fa-solid fa-plus-circle me-1"></i> Log Transaction
+                            </button>
+                            <button class="btn btn-outline-light btn-sm rounded-pill" onclick="switchTab('reports')">
+                                <i class="fa-solid fa-chart-simple me-1"></i> Monthly Overview
+                            </button>
+                            <button class="btn btn-outline-warning btn-sm rounded-pill" data-bs-toggle="modal" data-bs-target="#modalBannerCustomizer">
+                                <i class="fa-solid fa-palette me-1"></i> Customize Banner
+                            </button>
+                            <button class="btn btn-outline-light btn-sm rounded-pill" data-bs-toggle="modal" data-bs-target="#modalInteractiveSitemap">
+                                <i class="fa-solid fa-sitemap me-1"></i> Sitemap
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Banner Right: Mascot Graphic -->
+                    <div class="col-lg-4 d-none d-lg-block text-end pe-4">
+                        <img src="./campus_coin_logo.jpg" alt="Campus Coin Mascot" class="banner-mascot img-fluid" style="border-radius: 50%; border: 3px solid #f59e0b; box-shadow: 0 0 30px rgba(245, 158, 11, 0.45);">
+                    </div>
+                </div>
+            </div>
+
+            <!-- -----------------------------------------------------------------
+               MONTHLY OVERVIEW: EXECUTIVE FINANCIAL METRIC CARDS
+               ----------------------------------------------------------------- -->
+            <div class="row g-3 mb-4">
+                <!-- Metric 1: Total Monthly Income -->
+                <div class="col-sm-6 col-xl-3">
+                    <div class="card-bee p-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="text-sub-custom fw-semibold small">TOTAL INCOME (SEP 2026)</span>
+                            <div class="stat-icon-wrapper stat-icon-income"><i class="fa-solid fa-arrow-down"></i></div>
+                        </div>
+                        <h3 class="fw-bold mb-0 text-success">$<span id="metricIncomeVal">0.00</span></h3>
+                        <div class="small text-sub-custom mt-1" id="metricIncomeSubtext">0 income deposits recorded</div>
+                    </div>
+                </div>
+
+                <!-- Metric 2: Total Monthly Expenses -->
+                <div class="col-sm-6 col-xl-3">
+                    <div class="card-bee p-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="text-sub-custom fw-semibold small">TOTAL EXPENSES (SEP 2026)</span>
+                            <div class="stat-icon-wrapper stat-icon-expense"><i class="fa-solid fa-arrow-up"></i></div>
+                        </div>
+                        <h3 class="fw-bold mb-0 text-danger">$<span id="metricExpenseVal">0.00</span></h3>
+                        <div class="small text-sub-custom mt-1" id="metricExpenseSubtext">0 expense entries recorded</div>
+                    </div>
+                </div>
+
+                <!-- Metric 3: Net Savings / Balance Margin -->
+                <div class="col-sm-6 col-xl-3">
+                    <div class="card-bee p-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="text-sub-custom fw-semibold small">NET SAVINGS / BALANCE</span>
+                            <div class="stat-icon-wrapper stat-icon-balance"><i class="fa-solid fa-wallet"></i></div>
+                        </div>
+                        <h3 class="fw-bold mb-0 text-primary" id="metricBalanceValColor">$<span id="metricBalanceVal">0.00</span></h3>
+                        <div class="small text-sub-custom mt-1" id="metricBalancePace">Healthy student buffer</div>
+                    </div>
+                </div>
+
+                <!-- Metric 4: Smart Saving Goals Tracker -->
+                <div class="col-sm-6 col-xl-3">
+                    <div class="card-bee p-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="text-sub-custom fw-semibold small">SMART SAVINGS GOAL</span>
+                            <div class="stat-icon-wrapper stat-icon-goal"><i class="fa-solid fa-piggy-bank"></i></div>
+                        </div>
+                        <h3 class="fw-bold mb-0 text-warning"><span id="metricSavingsGoalPercent">0</span>%</h3>
+                        <div class="progress mt-2" style="height: 7px; border-radius: 10px;">
+                            <div id="metricSavingsProgressBar" class="progress-bar bg-warning" role="progressbar" style="width: 0%;"></div>
+                        </div>
+                        <div class="d-flex justify-content-between small text-sub-custom mt-1">
+                            <span>Saved: $<span id="metricSavedAmount">0</span></span>
+                            <span>Target: $<span id="metricSavingsTarget">0</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- -----------------------------------------------------------------
+               ROW 2: BUDGET VS ACTUAL, AI INSIGHTS & QUICK LOG SHORTCUTS
+               ----------------------------------------------------------------- -->
+            <div class="row g-4 mb-4">
+                <!-- Smart Budget vs. Actual Real-Time Meter -->
+                <div class="col-lg-7">
+                    <div class="card-bee h-100 p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <h5 class="fw-bold mb-0"><i class="fa-solid fa-gauge-high text-warning me-2"></i>Monthly Budget vs. Actual</h5>
+                                <div class="small text-sub-custom">Real-time expenditure tracking against your allocated allowance cap</div>
+                            </div>
+                            <span class="badge bg-secondary rounded-pill px-3 py-2 fw-bold" id="badgeBudgetConsumption">0% Used</span>
+                        </div>
+
+                        <!-- Main Progress Bar -->
+                        <div class="progress mb-2" style="height: 18px; border-radius: 12px;">
+                            <div id="progressMainBudgetBar" class="progress-bar progress-bar-striped progress-bar-animated bg-warning" role="progressbar" style="width: 0%;"></div>
+                        </div>
+                        <div class="d-flex justify-content-between text-sub-custom small mb-4">
+                            <span>Actual Outflow: <strong>$<span id="txtActualSpend">0.00</span></strong></span>
+                            <span>Monthly Budget Cap: <strong>$<span id="txtAllocatedCap">0.00</span></strong></span>
+                        </div>
+
+                        <!-- Top 3 Categories Quick Progress Strips -->
+                        <div class="border-top pt-3">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="fw-bold small"><i class="fa-solid fa-chart-column text-warning me-1"></i>Primary Category Allocations</span>
+                                <span class="small text-sub-custom">Highest: <strong id="lblHighestCategory" class="text-warning">None</strong></span>
+                            </div>
+                            <div id="containerTopCategoryMeters">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Insights & Quick Log Widget -->
+                <div class="col-lg-5">
+                    <div class="card-bee h-100 p-4 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="stat-icon-wrapper stat-icon-goal" style="width: 38px; height: 38px;"><i class="fa-solid fa-robot"></i></div>
+                                    <h5 class="fw-bold mb-0">Bee Alert / AI Insights</h5>
+                                </div>
+                                <span class="ai-pill-tag"><i class="fa-solid fa-sparkles text-warning"></i> Active Coach</span>
+                            </div>
+
+                            <!-- Dynamic AI Spending Observation Box -->
+                            <div class="p-3 rounded-3 mb-3" style="background: rgba(245, 158, 11, 0.08); border-left: 4px solid var(--bee-gold);">
+                                <div class="small fw-bold text-warning mb-1" id="lblAiObservationTitle">
+                                    <i class="fa-solid fa-circle-exclamation text-danger me-1"></i> Spending Surge Observation
+                                </div>
+                                <p class="small mb-2 text-body" id="txtAiObservationBody">
+                                    Analyzing student expense velocity across campus canteen, transit, and hostel outlays...
+                                </p>
+                                <div class="small p-2 rounded bg-surface-custom border">
+                                    <strong class="text-warning"><i class="fa-solid fa-lightbulb me-1"></i>Actionable Saving Advice:</strong>
+                                    <div class="text-sub-custom mt-1" id="txtAiActionAdvice">
+                                        Setting a $25 weekly cap on late-night food deliveries protects your savings reserve.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Log Action Grid -->
+                        <div class="border-top pt-3">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="small fw-bold"><i class="fa-solid fa-bolt text-warning me-1"></i>Quick Log Entry</span>
+                                <button class="btn btn-sm btn-link text-warning p-0 text-decoration-none fw-bold" onclick="pinDashboardAiTip()">
+                                    <i class="fa-solid fa-bookmark me-1"></i>Pin Advice
+                                </button>
+                            </div>
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <button class="btn btn-quick-inc" onclick="openLogModalWithType('income')">
+                                        <i class="fa-solid fa-hand-holding-dollar me-1"></i> + Add Income
+                                    </button>
+                                </div>
+                                <div class="col-6">
+                                    <button class="btn btn-quick-exp" onclick="openLogModalWithType('expense')">
+                                        <i class="fa-solid fa-receipt me-1"></i> - Add Expense
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- -----------------------------------------------------------------
+               ROW 3: RECENT TRANSACTIONS TABLE & MONTH'S TOP CATEGORY DONUT CHART
+               ----------------------------------------------------------------- -->
+            <div class="row g-4 mb-4">
+                <!-- Recent Transactions Table -->
+                <div class="col-lg-8">
+                    <div class="card-bee p-4 h-100">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                            <div>
+                                <h5 class="fw-bold mb-0"><i class="fa-solid fa-clock-rotate-left text-warning me-2"></i>Recent Transactions</h5>
+                                <div class="small text-sub-custom">Latest transactions with student categories and recurring bill tags</div>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-sm btn-outline-secondary rounded-pill" onclick="switchTab('transactions')">
+                                    <i class="fa-solid fa-table-list me-1"></i> View All
+                                </button>
+                                <button class="btn btn-sm btn-bee-primary rounded-pill" data-bs-toggle="modal" data-bs-target="#modalLogTransaction">
+                                    <i class="fa-solid fa-plus me-1"></i> New Entry
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Description</th>
+                                        <th>Category</th>
+                                        <th>Billing</th>
+                                        <th>Type</th>
+                                        <th class="text-end">Amount</th>
+                                        <th class="text-center">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbodyRecentTransactions">
+                                    <!-- Dynamic Rows (Recent 6) -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Month's Top Category Donut Chart -->
+                <div class="col-lg-4">
+                    <div class="card-bee p-4 h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h5 class="fw-bold mb-0"><i class="fa-solid fa-chart-pie text-warning me-2"></i>Month's Top Category</h5>
+                                <span class="badge bg-warning text-dark fw-bold" id="badgeDonutTopCat">Food</span>
+                            </div>
+                            <div class="small text-sub-custom mb-3">Current month spending distribution</div>
+                            <div style="height: 200px; position: relative;">
+                                <canvas id="chartDonutTopCategory"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="border-top pt-2 mt-3 text-center small text-sub-custom">
+                            <span>Top category represents <strong id="lblTopCatPercentage" class="text-warning">0%</strong> of total monthly outflow.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- =====================================================================
+           VIEW 2: TRANSACTIONS HUB (Full Logging, Filtering, Search, CSV Import)
+           ===================================================================== -->
+        <section id="pane-transactions" class="app-pane" style="display: none;">
+            <div class="card-bee p-4 mb-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                    <div>
+                        <h4 class="fw-bold mb-1"><i class="fa-solid fa-receipt text-warning me-2"></i>Student Transaction Hub</h4>
+                        <div class="small text-sub-custom">Search, filter, edit, delete, and bulk-import CSV records with automated AI categorization</div>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button class="btn btn-outline-warning btn-sm rounded-pill fw-bold" data-bs-toggle="modal" data-bs-target="#modalBulkCsvImport">
+                            <i class="fa-solid fa-file-csv me-1"></i> Bulk Import CSV
+                        </button>
+                        <button class="btn btn-outline-secondary btn-sm rounded-pill" onclick="downloadSampleCsvTemplate()">
+                            <i class="fa-solid fa-download me-1"></i> Sample CSV
+                        </button>
+                        <button class="btn btn-bee-primary btn-sm rounded-pill" data-bs-toggle="modal" data-bs-target="#modalLogTransaction">
+                            <i class="fa-solid fa-plus-circle me-1"></i> Add Transaction
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filters & Search Toolbar -->
+                <div class="row g-2 mb-3 p-3 bg-surface-custom rounded-3 border">
+                    <div class="col-md-4">
+                        <div class="input-group input-group-sm">
+                            <span class="input-group-text"><i class="fa-solid fa-magnifying-glass"></i></span>
+                            <input type="text" class="form-control" id="txtSearchTransactions" placeholder="Search merchant, notes, item...">
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-md-3">
+                        <select class="form-select form-select-sm" id="selectFilterType">
+                            <option value="all">All Types (Income & Expense)</option>
+                            <option value="expense">Expenses Only</option>
+                            <option value="income">Income Only</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-6 col-md-3">
+                        <select class="form-select form-select-sm" id="selectFilterCategory">
+                            <option value="all">All Categories</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <button class="btn btn-sm btn-outline-secondary w-100" onclick="clearTransactionFilters()">Reset Filters</button>
+                    </div>
+                </div>
+
+                <!-- Full Transactions Table -->
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Description / Memo</th>
+                                <th>Category</th>
+                                <th>Billing Cycle</th>
+                                <th>Type</th>
+                                <th class="text-end">Amount ($)</th>
+                                <th class="text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbodyFullTransactions">
+                            <!-- Dynamic Table Rows -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mt-3 small text-sub-custom">
+                    <span id="txtTransactionsSummaryCount">Showing 0 entries</span>
+                    <span><i class="fa-solid fa-shield-halved text-warning me-1"></i>Data securely stored locally in browser</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+           VIEW 3: CATEGORY MANAGEMENT ('Manage Own Categories')
+           ===================================================================== -->
+        <section id="pane-categories" class="app-pane" style="display: none;">
+            <div class="row g-4">
+                <!-- Left: Add Custom Category Form -->
+                <div class="col-lg-4">
+                    <div class="card-bee p-4">
+                        <h5 class="fw-bold mb-2"><i class="fa-solid fa-folder-plus text-warning me-2"></i>Create Custom Category</h5>
+                        <p class="small text-sub-custom mb-3">
+                            Tailor your categories to student life (e.g., Coding Certifications, Dorm Snacks, Gym Membership).
+                        </p>
+                        <form id="formCreateCustomCategory">
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold">Category Type</label>
+                                <select class="form-select" id="newCatTypeSelect" required>
+                                    <option value="expense">Expense Category</option>
+                                    <option value="income">Income Category</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold">Category Name</label>
+                                <input type="text" class="form-control" id="newCatNameInput" placeholder="e.g. Gym & Fitness" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold">Default Monthly Cap ($)</label>
+                                <input type="number" step="0.01" class="form-control" id="newCatBudgetInput" placeholder="e.g. 40.00">
+                                <div class="form-text small">Sets the budget limit for progress bar warnings.</div>
+                            </div>
+                            <button type="submit" class="btn btn-bee-primary w-100 fw-bold">
+                                <i class="fa-solid fa-check me-1"></i> Save Category
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Right: Existing Categories Listing -->
+                <div class="col-lg-8">
+                    <div class="card-bee p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="fw-bold mb-0"><i class="fa-solid fa-tags text-warning me-2"></i>Manage Own Categories</h5>
+                            <span class="badge bg-secondary" id="badgeCategoriesCount">12 Categories</span>
+                        </div>
+
+                        <!-- Income Categories Table -->
+                        <h6 class="fw-bold text-success mt-3 mb-2"><i class="fa-solid fa-arrow-down me-1"></i> Income Categories</h6>
+                        <div class="table-responsive mb-4">
+                            <table class="table table-sm table-hover align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Origin</th>
+                                        <th class="text-end">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbodyIncomeCategories">
+                                    <!-- Dynamic -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Expense Categories Table -->
+                        <h6 class="fw-bold text-danger mb-2"><i class="fa-solid fa-arrow-up me-1"></i> Expense Categories & Limits</h6>
+                        <div class="table-responsive">
+                            <table class="table table-sm table-hover align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Origin</th>
+                                        <th>Monthly Limit ($)</th>
+                                        <th class="text-end">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbodyExpenseCategories">
+                                    <!-- Dynamic -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+           VIEW 4: MONTHLY REPORTS & ANALYTICS
+           - 6-Month Income vs Expense Trend Bar Chart
+           - Weekly Spending Velocity Breakdown
+           - Next-Month AI Linear Regression Forecast
+           - Instant PDF Export & Print
+           ===================================================================== -->
+        <section id="pane-reports" class="app-pane" style="display: none;">
+            <div class="card-bee p-4 mb-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                    <div>
+                        <h4 class="fw-bold mb-1"><i class="fa-solid fa-chart-line text-warning me-2"></i>Monthly Reports & Spending Trends</h4>
+                        <div class="small text-sub-custom">6-month longitudinal tracking, weekly burn velocity, and exportable financial statements</div>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button class="btn btn-outline-danger btn-sm rounded-pill fw-bold" onclick="generatePdfStatement()">
+                            <i class="fa-solid fa-file-pdf me-1"></i> Export PDF Report
+                        </button>
+                        <button class="btn btn-outline-primary btn-sm rounded-pill fw-bold" onclick="window.print()">
+                            <i class="fa-solid fa-print me-1"></i> Print / Save
+                        </button>
+                        <button class="btn btn-outline-warning btn-sm rounded-pill fw-bold" data-bs-toggle="modal" data-bs-target="#modalShareReport">
+                            <i class="fa-solid fa-share-nodes me-1"></i> Share Report
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Printable Report Canvas -->
+                <div id="printableReportArea">
+                    <div class="p-3 bg-surface-custom rounded-3 border mb-4 d-flex flex-wrap justify-content-between align-items-center">
+                        <div>
+                            <h5 class="fw-bold mb-0 text-warning">Campus Coin Financial Statement</h5>
+                            <div class="small text-sub-custom">Student: <strong id="repTxtStudentName">Alex Chen</strong> | Academic Status: <span id="repTxtAcademicYear">Sophomore</span></div>
+                        </div>
+                        <div class="text-end small text-sub-custom">
+                            <div>Coverage: <strong>April 2026 – September 2026</strong></div>
+                            <div>Generated: <span id="repTxtGeneratedTimestamp"></span></div>
+                        </div>
+                    </div>
+
+                    <!-- 6-Month Trend Chart -->
+                    <div class="row g-4 mb-4">
+                        <div class="col-12">
+                            <div class="card-bee p-3">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <h6 class="fw-bold mb-0"><i class="fa-solid fa-chart-simple text-warning me-1"></i>6-Month Income vs. Expense Trend</h6>
+                                    <span class="small text-sub-custom">Monthly comparison</span>
+                                </div>
+                                <div style="height: 290px; position: relative;">
+                                    <canvas id="chartSixMonthTrend"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Weekly Velocity & Spending Forecast -->
+                    <div class="row g-4">
+                        <div class="col-lg-7">
+                            <div class="card-bee p-3">
+                                <h6 class="fw-bold mb-3"><i class="fa-solid fa-calendar-week text-warning me-1"></i>Weekly Outflow Velocity (September 2026)</h6>
+                                <div class="table-responsive">
+                                    <table class="table table-sm table-bordered text-center align-middle">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Week Interval</th>
+                                                <th>Expense Total</th>
+                                                <th>Daily Average</th>
+                                                <th>Pacing Indicator</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="tbodyWeeklyVelocity">
+                                            <!-- Dynamic Rows -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-5">
+                            <div class="card-bee p-3">
+                                <h6 class="fw-bold mb-2"><i class="fa-solid fa-crystal-ball text-warning me-1"></i>Upcoming Month Forecast (October 2026)</h6>
+                                <p class="small text-sub-custom mb-3">
+                                    Predictive modeling combining fixed recurring commitments (rent, transit pass, streaming) with historical discretionary daily spend.
+                                </p>
+                                <div class="p-3 bg-surface-custom rounded-3 border">
+                                    <div class="d-flex justify-content-between mb-1">
+                                        <span class="small text-sub-custom">Projected Total Outflow:</span>
+                                        <strong class="text-danger">$<span id="forecastValProjectedTotal">0.00</span></strong>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-1">
+                                        <span class="small text-sub-custom">Fixed Recurring Commitments:</span>
+                                        <strong>$<span id="forecastValRecurring">0.00</span></strong>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-1">
+                                        <span class="small text-sub-custom">Estimated Daily Burn:</span>
+                                        <strong>$<span id="forecastValDailyBurn">0.00</span>/day</strong>
+                                    </div>
+                                    <hr class="my-2">
+                                    <div class="small fw-semibold text-warning" id="forecastTxtRecommendation">
+                                        Safe pacing: Expenditure trajectory remains well below your $450 allowance baseline.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+           VIEW 5: SMART BUDGET & GOAL PROGRESS
+           ===================================================================== -->
+        <section id="pane-budgets" class="app-pane" style="display: none;">
+            <div class="row g-4">
+                <div class="col-lg-5">
+                    <div class="card-bee p-4 mb-4">
+                        <h5 class="fw-bold mb-2"><i class="fa-solid fa-sliders text-warning me-2"></i>Configure Budget Targets</h5>
+                        <p class="small text-sub-custom mb-3">
+                            Set your overall monthly cap and personal savings target. Real-time alerts fire at 80% (Warning) and 100% (Critical).
+                        </p>
+                        <form id="formUpdateBudgets">
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold">Overall Monthly Expense Cap ($)</label>
+                                <input type="number" step="0.01" class="form-control" id="budgetCapInput" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold">Target Monthly Savings Goal ($)</label>
+                                <input type="number" step="0.01" class="form-control" id="savingsGoalInput" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold">Monthly Family Allowance Baseline ($)</label>
+                                <input type="number" step="0.01" class="form-control" id="allowanceBaselineInput" required>
+                            </div>
+                            <button type="submit" class="btn btn-bee-primary w-100 fw-bold">
+                                <i class="fa-solid fa-save me-1"></i> Update Budget Goals
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="card-bee p-4">
+                        <h5 class="fw-bold mb-2"><i class="fa-solid fa-chart-pie text-warning me-2"></i>Per-Category Budget Consumption</h5>
+                        <p class="small text-sub-custom mb-3">
+                            Real-time consumption progress bars for each registered expense category.
+                        </p>
+                        <div id="containerCategoryBudgetCards">
+                            <!-- Populated with progress bars and badges -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+           VIEW 6: AI FINANCIAL COACH & SMART INSIGHTS
+           ===================================================================== -->
+        <section id="pane-ai-insights" class="app-pane" style="display: none;">
+            <div class="row g-4">
+                <!-- AI Coach Narrative & Stored History -->
+                <div class="col-lg-7">
+                    <div class="card-bee p-4 mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <h4 class="fw-bold mb-1"><i class="fa-solid fa-brain text-warning me-2"></i>AI Financial Coach</h4>
+                                <div class="small text-sub-custom">Autonomous spending pattern detection, anomaly flags & monthly summaries</div>
+                            </div>
+                            <button class="btn btn-sm btn-bee-primary rounded-pill fw-bold" onclick="refreshAiCoachingAnalysis()">
+                                <i class="fa-solid fa-arrows-rotate me-1"></i> Re-Analyze Habits
+                            </button>
+                        </div>
+
+                        <!-- Current Month AI Narrative Card -->
+                        <div class="p-3 rounded-3 mb-4 border" style="background: rgba(245, 158, 11, 0.05); border-color: rgba(245, 158, 11, 0.3) !important;">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <span class="badge bg-warning text-dark fw-bold">Active Evaluation</span>
+                                <span class="small text-sub-custom" id="txtAiAnalysisTimestamp">Just updated</span>
+                            </div>
+                            <h6 class="fw-bold" id="lblCoachTitle">September 2026 Spending Patterns</h6>
+                            <p class="small text-body mb-3" id="txtCoachObservation">
+                                Loading dynamic spending intelligence...
+                            </p>
+                            <div class="p-2 rounded bg-surface-custom border mb-3">
+                                <strong class="small text-warning"><i class="fa-solid fa-compass me-1"></i>Targeted Action:</strong>
+                                <div class="small text-sub-custom mt-1" id="txtCoachAction">
+                                    Utilize university dining hall meal cards for weekday lunches.
+                                </div>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-sm btn-warning fw-bold" onclick="pinDashboardAiTip()"><i class="fa-solid fa-bookmark me-1"></i>Pin Tip</button>
+                                <button class="btn btn-sm btn-outline-secondary" onclick="shareTipByEmail()"><i class="fa-solid fa-envelope me-1"></i>Share via Email</button>
+                            </div>
+                        </div>
+
+                        <!-- Stored Historical Insights -->
+                        <h6 class="fw-bold mb-3"><i class="fa-solid fa-timeline text-warning me-2"></i>Stored Historical Insights Archive</h6>
+                        <div class="list-group list-group-flush" id="containerStoredHistoryList">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: AI Categorization Tester & Learned Rules -->
+                <div class="col-lg-5">
+                    <div class="card-bee p-4 mb-4">
+                        <h5 class="fw-bold mb-2"><i class="fa-solid fa-robot text-warning me-2"></i>Interactive Categorizer Sandbox</h5>
+                        <p class="small text-sub-custom mb-3">
+                            Type any student merchant or description below to inspect how the AI classifies it and self-learns from manual corrections.
+                        </p>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Test Student Description:</label>
+                            <input type="text" class="form-control" id="txtAiTestInput" placeholder="e.g. Canteen lunch, Uber ride, Bookstore notebook, Netflix...">
+                        </div>
+                        <div class="p-3 bg-surface-custom rounded-3 border mb-3">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="small text-sub-custom">Suggested Category:</span>
+                                <span class="badge bg-warning text-dark fw-bold" id="badgeAiTestCat">Waiting for input...</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="small text-sub-custom">Classification Confidence:</span>
+                                <span class="small fw-bold text-success" id="badgeAiTestConf">0%</span>
+                            </div>
+                        </div>
+
+                        <!-- Learned Rules Dictionary -->
+                        <h6 class="fw-bold mb-2"><i class="fa-solid fa-graduation-cap text-warning me-2"></i>Learned Student Preferences</h6>
+                        <p class="small text-sub-custom mb-2">
+                            Rules automatically remembered when you override AI suggestions:
+                        </p>
+                        <div class="table-responsive" style="max-height: 200px; overflow-y: auto;">
+                            <table class="table table-sm table-borderless small align-middle mb-0">
+                                <thead>
+                                    <tr class="border-bottom">
+                                        <th>Keyword</th>
+                                        <th>Learned Category</th>
+                                        <th class="text-end">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbodyLearnedRules">
+                                    <!-- Dynamic -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+           VIEW 7: PINNED TIPS & BOOKMARKS
+           ===================================================================== -->
+        <section id="pane-bookmarks" class="app-pane" style="display: none;">
+            <div class="card-bee p-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                    <div>
+                        <h4 class="fw-bold mb-1"><i class="fa-solid fa-bookmark text-warning me-2"></i>Pinned Coaching Tips & Financial Notes</h4>
+                        <div class="small text-sub-custom">Personal financial strategies, pinned coaching tips, and custom reminders</div>
+                    </div>
+                    <button class="btn btn-bee-primary btn-sm rounded-pill fw-bold" data-bs-toggle="modal" data-bs-target="#modalCreatePersonalNote">
+                        <i class="fa-solid fa-plus me-1"></i> Add Personal Note
+                    </button>
+                </div>
+
+                <div class="row g-4" id="containerPinnedCards">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+           VIEW 8: ADMINISTRATOR CONTROL PANEL (SRS Page 9 & 15 Requirement)
+           ===================================================================== -->
+        <section id="pane-admin" class="app-pane" style="display: none;">
+            <div class="card-bee p-4 mb-4 border-warning">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                    <div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="badge bg-danger text-white fw-bold px-2 py-1"><i class="fa-solid fa-lock me-1"></i>Restricted Access</span>
+                            <h4 class="fw-bold mb-0">System Administrator Control Panel</h4>
+                        </div>
+                        <div class="small text-sub-custom">Manage system default categories, broadcast campus announcements, monitor user accounts, and review global usage stats</div>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-sm btn-outline-warning rounded-pill fw-bold" data-bs-toggle="modal" data-bs-target="#modalCreateAnnouncement">
+                            <i class="fa-solid fa-bullhorn me-1"></i> New Announcement
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Global Telemetry Metrics -->
+                <div class="row g-3 mb-4">
+                    <div class="col-md-3">
+                        <div class="p-3 bg-surface-custom rounded-3 border text-center">
+                            <span class="text-sub-custom small fw-bold">ACTIVE STUDENT USERS</span>
+                            <h3 class="fw-bold text-warning mb-0" id="adminTxtActiveStudents">3</h3>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="p-3 bg-surface-custom rounded-3 border text-center">
+                            <span class="text-sub-custom small fw-bold">TOTAL TRANSACTIONS LOGGED</span>
+                            <h3 class="fw-bold text-info mb-0" id="adminTxtTotalLogged">18</h3>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="p-3 bg-surface-custom rounded-3 border text-center">
+                            <span class="text-sub-custom small fw-bold">GLOBAL EXPENSE VOLUME</span>
+                            <h3 class="fw-bold text-danger mb-0">$<span id="adminTxtGlobalVolume">748.20</span></h3>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="p-3 bg-surface-custom rounded-3 border text-center">
+                            <span class="text-sub-custom small fw-bold">TOP FREQUENT CATEGORY</span>
+                            <h3 class="fw-bold text-success mb-0">Food</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin Tabs -->
+                <ul class="nav nav-tabs mb-3" id="adminNavigationTabs">
+                    <li class="nav-item">
+                        <button class="nav-link active fw-bold text-warning" data-bs-toggle="tab" data-bs-target="#adminSubtabCategories">System Default Categories</button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link fw-bold text-warning" data-bs-toggle="tab" data-bs-target="#adminSubtabAnnouncements">Campus Announcements</button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link fw-bold text-warning" data-bs-toggle="tab" data-bs-target="#adminSubtabUsers">Registered Student Accounts</button>
+                    </li>
+                </ul>
+
+                <div class="tab-content">
+                    <!-- Tab: Default Categories -->
+                    <div class="tab-pane fade show active" id="adminSubtabCategories">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="small text-sub-custom">These categories are automatically available to all university students.</span>
+                            <button class="btn btn-sm btn-bee-primary" onclick="adminPromptAddDefaultCategory()">+ Add Default Category</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-hover table-sm align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>Category Name</th>
+                                        <th>Type</th>
+                                        <th>Status</th>
+                                        <th class="text-end">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbodyAdminDefaultCategories">
+                                    <!-- Dynamic -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Tab: Announcements -->
+                    <div class="tab-pane fade" id="adminSubtabAnnouncements">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="small text-sub-custom">Announcements appear instantly on every student's top dashboard banner.</span>
+                            <button class="btn btn-sm btn-bee-primary" data-bs-toggle="modal" data-bs-target="#modalCreateAnnouncement">+ Post Announcement</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-hover table-sm align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>Title</th>
+                                        <th>Content</th>
+                                        <th>Priority</th>
+                                        <th>Status</th>
+                                        <th class="text-end">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbodyAdminAnnouncements">
+                                    <!-- Dynamic -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Tab: User Accounts -->
+                    <div class="tab-pane fade" id="adminSubtabUsers">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-sm align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>Student Name</th>
+                                        <th>Email</th>
+                                        <th>Academic Year</th>
+                                        <th>Status</th>
+                                        <th class="text-end">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbodyAdminUserAccounts">
+                                    <!-- Dynamic -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ==========================================================================
+       SECTION 5: FOOTER WITH SITEMAP & COMPETITION ACCREDITATION
+       ========================================================================== -->
+    <footer class="mt-5 py-4 border-top bg-surface-custom small text-sub-custom">
+        <div class="container-fluid px-4">
+            <div class="row g-4 align-items-center mb-3">
+                <div class="col-md-6">
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                        <img src="./campus_coin_logo.jpg" alt="Campus Coin Logo" style="width: 26px; height: 26px; border-radius: 50%;">
+                        <strong class="text-warning">Campus Coin — NextGen BudgetBee</strong>
+                        <span>|</span>
+                        <span>TechWiz 7 Project Solution</span>
+                    </div>
+                    <div>Designed and engineered for college & university financial literacy, smart student spending, and automated AI categorization.</div>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <button class="btn btn-sm btn-outline-warning rounded-pill fw-bold" data-bs-toggle="modal" data-bs-target="#modalInteractiveSitemap">
+                        <i class="fa-solid fa-sitemap me-1"></i> View Full Application Sitemap
+                    </button>
+                </div>
+            </div>
+            <div class="d-flex justify-content-between flex-wrap border-top pt-2">
+                <span>&copy; 2026 Campus Coin. Aptech Limited / TechWiz 7.</span>
+                <span>SRS Version 1.0 Compliant | Presentation, Application & Data Tiers</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================================================
+       SECTION 6: MODAL DIALOGS
+       - Modal 1: Quick Log / Edit Transaction Form
+       - Modal 2: Changeable Banner Customizer (Size & Theme)
+       - Modal 3: Bulk CSV Import with AI Batch Preview
+       - Modal 4: Student Profile Settings
+       - Modal 5: Interactive Sitemap (Mandatory Requirement)
+       - Modal 6: Broadcast Campus Announcement (Admin Only)
+       - Modal 7: Create Personal Financial Note
+       - Modal 8: Share Report Summary
+       ========================================================================== -->
+
+    <!-- MODAL 1: LOG / EDIT TRANSACTION -->
+    <div class="modal fade" id="modalLogTransaction" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content card-bee">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="fw-bold" id="lblTransactionModalHeading">
+                        <i class="fa-solid fa-pen-to-square text-warning me-2"></i>Log Transaction
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formTransactionModal">
+                        <input type="hidden" id="hiddenEditTransId">
+
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Transaction Type</label>
+                            <div class="btn-group w-100" role="group">
+                                <input type="radio" class="btn-check" name="radioModalType" id="radioTypeExpense" value="expense" checked>
+                                <label class="btn btn-outline-danger fw-bold" for="radioTypeExpense"><i class="fa-solid fa-arrow-up me-1"></i> Expense</label>
+
+                                <input type="radio" class="btn-check" name="radioModalType" id="radioTypeIncome" value="income">
+                                <label class="btn btn-outline-success fw-bold" for="radioTypeIncome"><i class="fa-solid fa-arrow-down me-1"></i> Income</label>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Merchant / Description</label>
+                            <input type="text" class="form-control" id="inputModalTransDesc" placeholder="e.g. Campus Cafeteria, Metro Pass, Book, Netflix" required>
+                            
+                            <!-- AI Real-Time Suggestion Banner -->
+                            <div id="aiAutoCategoryBadge" class="mt-2" style="display: none;">
+                                <div class="ai-pill-tag">
+                                    <i class="fa-solid fa-robot text-warning"></i>
+                                    <span>AI Suggested: <strong id="lblAiAutoCategory">Food</strong></span>
+                                    <button type="button" class="btn btn-sm btn-link text-warning p-0 text-decoration-none fw-bold ms-1" onclick="applyAiSuggestedCategory()">Apply</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row g-2 mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Category</label>
+                                <select class="form-select" id="selectModalTransCategory" required>
+                                    <!-- Dynamic -->
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Amount ($)</label>
+                                <input type="number" step="0.01" class="form-control" id="inputModalTransAmount" placeholder="0.00" required>
+                            </div>
+                        </div>
+
+                        <div class="row g-2 mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Date</label>
+                                <input type="date" class="form-control" id="inputModalTransDate" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Recurring Bill?</label>
+                                <select class="form-select" id="selectModalTransRecurring">
+                                    <option value="none">One-time entry</option>
+                                    <option value="monthly">Monthly Recurring (Allowance/Sub)</option>
+                                    <option value="weekly">Weekly Recurring</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Personal Note / Memo (Optional)</label>
+                            <input type="text" class="form-control" id="inputModalTransNotes" placeholder="e.g. Split with roommates, paid via cash">
+                        </div>
+
+                        <button type="submit" class="btn btn-bee-primary w-100 fw-bold py-2 shadow-sm">
+                            <i class="fa-solid fa-check me-1"></i> Save Transaction
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: CHANGEABLE BANNER CUSTOMIZER (SIZE & THEMES) -->
+    <div class="modal fade" id="modalBannerCustomizer" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content card-bee">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="fw-bold"><i class="fa-solid fa-palette text-warning me-2"></i>Customize Banner & Motto</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="small text-sub-custom mb-3">Customize your dashboard banner size, greeting message, and visual color atmosphere.</p>
+                    
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Banner Display Size</label>
+                        <div class="btn-group w-100" role="group">
+                            <button type="button" class="btn btn-outline-warning" onclick="setBannerSize('banner-compact')">Compact</button>
+                            <button type="button" class="btn btn-outline-warning" onclick="setBannerSize('banner-standard')">Standard</button>
+                            <button type="button" class="btn btn-outline-warning" onclick="setBannerSize('banner-heroic')">Heroic</button>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Banner Color Atmosphere</label>
+                        <select class="form-select" id="selectBannerTheme" onchange="setBannerTheme(this.value)">
+                            <option value="banner-theme-hive">NextGen Hive (Charcoal & Amber Glow)</option>
+                            <option value="banner-theme-sunset">Campus Sunset (Purple & Honey)</option>
+                            <option value="banner-theme-forest">Emerald Grove (Green & Dark Slate)</option>
+                            <option value="banner-theme-cyber">Cyber Hive (Dark Violet & Orange)</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Custom Motto / Subtitle</label>
+                        <input type="text" class="form-control" id="inputCustomBannerMotto" placeholder="Enter personalized financial motto">
+                    </div>
+
+                    <button type="button" class="btn btn-bee-primary w-100 fw-bold" onclick="saveCustomBannerMotto()">
+                        <i class="fa-solid fa-check me-1"></i> Apply Banner Customization
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: BULK CSV IMPORT WITH AI BATCH PREVIEW -->
+    <div class="modal fade" id="modalBulkCsvImport" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content card-bee">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="fw-bold"><i class="fa-solid fa-file-csv text-warning me-2"></i>Bulk Import Transactions (CSV)</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="small text-sub-custom mb-3">
+                        Upload a standard CSV file with headers <code>Date, Description, Type, Amount</code>. Our AI engine will auto-categorize each transaction!
+                    </p>
+                    <div class="input-group mb-3">
+                        <input type="file" class="form-control" id="fileCsvInput" accept=".csv">
+                        <button class="btn btn-bee-primary" type="button" onclick="processUploadedCsvFile()">
+                            <i class="fa-solid fa-wand-magic-sparkles me-1"></i> Parse & AI Classify
+                        </button>
+                    </div>
+
+                    <!-- Batch Preview -->
+                    <div id="containerCsvBatchPreview" style="display: none;">
+                        <h6 class="fw-bold mb-2"><i class="fa-solid fa-table me-1"></i>Preview & AI Categorization Review</h6>
+                        <div class="table-responsive" style="max-height: 250px; overflow-y: auto;">
+                            <table class="table table-sm table-bordered align-middle">
+                                <thead>
+                                    <tr class="table-light">
+                                        <th>Date</th>
+                                        <th>Description</th>
+                                        <th>Type</th>
+                                        <th>Amount ($)</th>
+                                        <th>AI Assigned Category</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbodyCsvPreview">
+                                    <!-- Dynamic -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <span class="small text-sub-custom" id="lblCsvBatchCount">0 records parsed</span>
+                            <button class="btn btn-success fw-bold px-4" onclick="commitBatchCsvData()">
+                                <i class="fa-solid fa-cloud-arrow-up me-1"></i> Confirm & Import All
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 4: STUDENT PROFILE SETTINGS -->
+    <div class="modal fade" id="modalStudentProfile" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content card-bee">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="fw-bold"><i class="fa-solid fa-id-card text-warning me-2"></i>Student Profile Settings</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formStudentProfileModal">
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Student Full Name</label>
+                            <input type="text" class="form-control" id="profileNameInput" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Academic Year</label>
+                            <select class="form-select" id="profileAcademicYearSelect">
+                                <option value="Freshman">Freshman (1st Year)</option>
+                                <option value="Sophomore">Sophomore (2nd Year)</option>
+                                <option value="Junior">Junior (3rd Year)</option>
+                                <option value="Senior">Senior (4th Year)</option>
+                                <option value="Postgraduate">Postgraduate / Master's</option>
+                            </select>
+                        </div>
+                        <div class="row g-2 mb-3">
+                            <div class="col-6">
+                                <label class="form-label small fw-bold">Monthly Allowance ($)</label>
+                                <input type="number" step="0.01" class="form-control" id="profileAllowanceInput" required>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label small fw-bold">Monthly Savings Goal ($)</label>
+                                <input type="number" step="0.01" class="form-control" id="profileSavingsGoalInput" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-bee-primary w-100 fw-bold py-2">
+                            <i class="fa-solid fa-save me-1"></i> Update Profile
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 5: INTERACTIVE SITEMAP (SRS PAGE 15 MANDATORY REQUIREMENT) -->
+    <div class="modal fade" id="modalInteractiveSitemap" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content card-bee">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="fw-bold"><i class="fa-solid fa-sitemap text-warning me-2"></i>Campus Coin Architecture & Sitemap</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="small text-sub-custom mb-4">
+                        Structured application topology illustrating screen hierarchy and navigation flows as mandated by TechWiz 7 SRS section 1.9.
+                    </p>
+
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <div class="sitemap-flow-box h-100">
+                                <h6 class="fw-bold text-warning mb-2"><i class="fa-solid fa-house-chimney me-2"></i>1. Entry & Auth Layer</h6>
+                                <ul class="list-unstyled mb-0 small">
+                                    <li><i class="fa-solid fa-check text-success me-1"></i> Student Registration & Direct Login</li>
+                                    <li><i class="fa-solid fa-check text-success me-1"></i> Direct-Access Admin Portal</li>
+                                    <li><i class="fa-solid fa-check text-success me-1"></i> Tokenized Password Reset Simulation</li>
+                                    <li><i class="fa-solid fa-check text-success me-1"></i> Profile Setup: Year, Allowance, Goals</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="sitemap-flow-box h-100">
+                                <h6 class="fw-bold text-warning mb-2"><i class="fa-solid fa-chart-pie me-2"></i>2. Personalized Dashboard</h6>
+                                <ul class="list-unstyled mb-0 small">
+                                    <li><i class="fa-solid fa-check text-success me-1"></i> Changeable Banner (Compact/Standard/Heroic)</li>
+                                    <li><i class="fa-solid fa-check text-success me-1"></i> Real-time Budget vs Actual Meter</li>
+                                    <li><i class="fa-solid fa-check text-success me-1"></i> Month's Top Category Donut Breakdown</li>
+                                    <li><i class="fa-solid fa-check text-success me-1"></i> Dynamic AI Insight & Pinning</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="sitemap-flow-box h-100">
+                                <h6 class="fw-bold text-warning mb-2"><i class="fa-solid fa-receipt me-2"></i>3. Transaction Logging Hub</h6>
+                                <ul class="list-unstyled mb-0 small">
+                                    <li><i class="fa-solid fa-check text-success me-1"></i> Quick Add Form with AI Categorizer</li>
+                                    <li><i class="fa-solid fa-check text-success me-1"></i> Recurring Entry Tracking (Subs/Rent)</li>
+                                    <li><i class="fa-solid fa-check text-success me-1"></i> Outlier & Anomaly Detection</li>
+                                    <li><i class="fa-solid fa-check text-success me-1"></i> CSV Bulk Import with Preview</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="sitemap-flow-box h-100">
+                                <h6 class="fw-bold text-warning mb-2"><i class="fa-solid fa-tags me-2"></i>4. Manage Own Categories</h6>
+                                <ul class="list-unstyled mb-0 small">
+                                    <li><i class="fa-solid fa-check text-success me-1"></i> Income & Expense Category Types</li>
+                                    <li><i class="fa-solid fa-check text-success me-1"></i> System Default Protection</li>
+                                    <li><i class="fa-solid fa-check text-success me-1"></i> Custom Student Category Creation</li>
+                                    <li><i class="fa-solid fa-check text-success me-1"></i> Per-category Budget Allocation</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="sitemap-flow-box h-100">
+                                <h6 class="fw-bold text-warning mb-2"><i class="fa-solid fa-chart-line me-2"></i>5. Reports & Analytics</h6>
+                                <ul class="list-unstyled mb-0 small">
+                                    <li><i class="fa-solid fa-check text-success me-1"></i> 6-Month Income vs Expense Trend</li>
+                                    <li><i class="fa-solid fa-check text-success me-1"></i> Weekly Outflow Velocity</li>
+                                    <li><i class="fa-solid fa-check text-success me-1"></i> Next-Month Linear Forecast</li>
+                                    <li><i class="fa-solid fa-check text-success me-1"></i> Printable / PDF Export Generator</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="sitemap-flow-box h-100">
+                                <h6 class="fw-bold text-warning mb-2"><i class="fa-solid fa-shield-halved me-2"></i>6. Administrator Control</h6>
+                                <ul class="list-unstyled mb-0 small">
+                                    <li><i class="fa-solid fa-check text-success me-1"></i> Global Default Category Editor</li>
+                                    <li><i class="fa-solid fa-check text-success me-1"></i> Broadcast Announcement Center</li>
+                                    <li><i class="fa-solid fa-check text-success me-1"></i> User Account Controls & Password Resets</li>
+                                    <li><i class="fa-solid fa-check text-success me-1"></i> System-wide Volume & Usage Analytics</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 6: BROADCAST ANNOUNCEMENT (ADMIN ONLY) -->
+    <div class="modal fade" id="modalCreateAnnouncement" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content card-bee">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="fw-bold"><i class="fa-solid fa-bullhorn text-warning me-2"></i>Broadcast Campus Announcement</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formAdminAnnouncement">
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Announcement Title</label>
+                            <input type="text" class="form-control" id="inputAnnTitle" placeholder="e.g. Campus Library Textbook Grant" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Content</label>
+                            <textarea class="form-control" id="inputAnnContent" rows="3" placeholder="Enter announcement body..." required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Priority Type</label>
+                            <select class="form-select" id="selectAnnPriority">
+                                <option value="info">Information (Blue)</option>
+                                <option value="tip">Money Saving Tip (Amber)</option>
+                                <option value="warning">Important Alert (Red)</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-bee-primary w-100 fw-bold">
+                            <i class="fa-solid fa-broadcast-tower me-1"></i> Broadcast Announcement
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 7: CREATE PERSONAL NOTE -->
+    <div class="modal fade" id="modalCreatePersonalNote" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content card-bee">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="fw-bold"><i class="fa-solid fa-note-sticky text-warning me-2"></i>Add Student Financial Note</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formStudentPersonalNote">
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Note Title</label>
+                            <input type="text" class="form-control" id="inputNoteTitle" placeholder="e.g. Laptop Upgrade Goal" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Details & Milestones</label>
+                            <textarea class="form-control" id="inputNoteBody" rows="3" placeholder="Save $25 every week from work-study job..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-bee-primary w-100 fw-bold">
+                            <i class="fa-solid fa-bookmark me-1"></i> Save to Bookmarks
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 8: SHARE REPORT SUMMARY -->
+    <div class="modal fade" id="modalShareReport" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content card-bee">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="fw-bold"><i class="fa-solid fa-share-nodes text-warning me-2"></i>Share Financial Summary</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="small text-sub-custom mb-3">Share your verified student financial pacing report with family or academic counselors.</p>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Recipient Email</label>
+                        <input type="email" class="form-control" id="inputShareRecipientEmail" placeholder="parent@family.com or advisor@campus.edu">
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-bee-primary w-100 fw-bold" onclick="copyReportClipboardSummary()">
+                            <i class="fa-solid fa-copy me-1"></i> Copy Summary
+                        </button>
+                        <button class="btn btn-outline-warning w-100 fw-bold" onclick="sendSummaryMailto()">
+                            <i class="fa-solid fa-paper-plane me-1"></i> Email Report
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+       SECTION 7: JAVASCRIPT LOGIC ENGINE
+       - Fully commented state management & reactive rendering
+       - AI Classification & Self-Learning Rule Engine
+       - Banner Size & Theme Switcher Logic
+       - Dynamic Chart.js visualizations
+       ========================================================================== -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        /**
+         * ========================================================================
+         * 1. PRE-SEEDED TEST DATASET (As Mandated by SRS Specification)
+         * ========================================================================
+         */
+        const SEED_CATEGORIES = [
+            // Income Categories
+            { id: 1, name: 'Allowance', type: 'income', isDefault: true, budget: 0 },
+            { id: 2, name: 'Part-time Job', type: 'income', isDefault: true, budget: 0 },
+            { id: 3, name: 'Scholarship', type: 'income', isDefault: true, budget: 0 },
+            { id: 4, name: 'Gift', type: 'income', isDefault: true, budget: 0 },
+            { id: 5, name: 'Other Income', type: 'income', isDefault: true, budget: 0 },
+            // Expense Categories
+            { id: 6, name: 'Food', type: 'expense', isDefault: true, budget: 140.00 },
+            { id: 7, name: 'Transport', type: 'expense', isDefault: true, budget: 50.00 },
+            { id: 8, name: 'Hostel/Rent', type: 'expense', isDefault: true, budget: 150.00 },
+            { id: 9, name: 'Academics', type: 'expense', isDefault: true, budget: 60.00 },
+            { id: 10, name: 'Subscriptions', type: 'expense', isDefault: true, budget: 20.00 },
+            { id: 11, name: 'Entertainment', type: 'expense', isDefault: true, budget: 40.00 },
+            { id: 12, name: 'Miscellaneous', type: 'expense', isDefault: true, budget: 30.00 }
+        ];
+
+        const SEED_TRANSACTIONS = [
+            // September 2026 Transactions
+            { id: 101, date: '2026-09-01', desc: 'Monthly Parents Allowance', category: 'Allowance', type: 'income', amount: 450.00, isRecurring: 'monthly', notes: 'Monthly family stipend' },
+            { id: 102, date: '2026-09-02', desc: 'Hostel Room Rent Share', category: 'Hostel/Rent', type: 'expense', amount: 150.00, isRecurring: 'monthly', notes: 'Direct roommate share' },
+            { id: 103, date: '2026-09-03', desc: 'Campus Canteen Lunch', category: 'Food', type: 'expense', amount: 12.50, isRecurring: 'none', notes: 'Campus cafeteria meal' },
+            { id: 104, date: '2026-09-04', desc: 'City Metro Pass Monthly', category: 'Transport', type: 'expense', amount: 45.00, isRecurring: 'monthly', notes: 'Student transit card' },
+            { id: 105, date: '2026-09-06', desc: 'Algorithms & Data Structures Textbook', category: 'Academics', type: 'expense', amount: 58.00, isRecurring: 'none', notes: 'Discounted textbook' },
+            { id: 106, date: '2026-09-09', desc: 'Late Night Food Delivery', category: 'Food', type: 'expense', amount: 28.50, isRecurring: 'none', notes: 'Midterm study session' },
+            { id: 107, date: '2026-09-10', desc: 'Spotify Student Plan', category: 'Subscriptions', type: 'expense', amount: 5.99, isRecurring: 'monthly', notes: 'Audio subscription' },
+            { id: 108, date: '2026-09-12', desc: 'Weekend Cinema Movie', category: 'Entertainment', type: 'expense', amount: 16.00, isRecurring: 'none', notes: 'Campus discount cinema' },
+            { id: 109, date: '2026-09-14', desc: 'Campus Canteen Lunch & Tea', category: 'Food', type: 'expense', amount: 14.50, isRecurring: 'none', notes: 'Dining meal' },
+            { id: 110, date: '2026-09-15', desc: 'Library Assistant Work Study', category: 'Part-time Job', type: 'income', amount: 135.00, isRecurring: 'none', notes: 'Bi-weekly campus job' },
+            { id: 111, date: '2026-09-18', desc: 'Campus Bistro Pizza Party', category: 'Food', type: 'expense', amount: 32.00, isRecurring: 'none', notes: 'Tech club social' },
+            { id: 112, date: '2026-09-20', desc: 'Streaming Video Subscription', category: 'Subscriptions', type: 'expense', amount: 9.99, isRecurring: 'monthly', notes: 'Shared account' },
+            // August 2026 (Historical)
+            { id: 91, date: '2026-08-01', desc: 'Monthly Allowance', category: 'Allowance', type: 'income', amount: 450.00, isRecurring: 'monthly', notes: '' },
+            { id: 92, date: '2026-08-02', desc: 'Hostel Rent', category: 'Hostel/Rent', type: 'expense', amount: 150.00, isRecurring: 'monthly', notes: '' },
+            { id: 93, date: '2026-08-10', desc: 'August Meals & Groceries', category: 'Food', type: 'expense', amount: 95.00, isRecurring: 'none', notes: '' },
+            { id: 94, date: '2026-08-05', desc: 'Metro Pass', category: 'Transport', type: 'expense', amount: 45.00, isRecurring: 'monthly', notes: '' },
+            { id: 95, date: '2026-08-18', desc: 'Tutoring Gig Income', category: 'Part-time Job', type: 'income', amount: 100.00, isRecurring: 'none', notes: '' }
+        ];
+
+        const SEED_ANNOUNCEMENTS = [
+            { id: 1, title: 'Welcome to Campus Coin NextGen BudgetBee!', content: 'Track expenses, stay under your monthly budget cap, and take control of your financial journey.', priority: 'tip', active: true },
+            { id: 2, title: 'Campus Library Digital Rental Grant', content: 'Students can now borrow high-priced semester textbooks for free via the campus library portal.', priority: 'info', active: true }
+        ];
+
+        const SEED_PINNED_TIPS = [
+            { id: 1, title: 'Campus Dining Optimization', text: 'Food delivery spending rose 32% this month. Switching dinner to the campus canteen saves ~$50 monthly.', date: '2026-09-18' },
+            { id: 2, title: 'Digital Course Materials', text: 'Always check university reserve desk before buying full-priced technical textbooks.', date: '2026-09-06' }
+        ];
+
+        const SEED_LEARNED_RULES = [
+            { keyword: 'canteen', category: 'Food' },
+            { keyword: 'pizza', category: 'Food' },
+            { keyword: 'bistro', category: 'Food' },
+            { keyword: 'metro', category: 'Transport' },
+            { keyword: 'bus', category: 'Transport' },
+            { keyword: 'uber', category: 'Transport' },
+            { keyword: 'textbook', category: 'Academics' },
+            { keyword: 'stationery', category: 'Academics' },
+            { keyword: 'spotify', category: 'Subscriptions' },
+            { keyword: 'netflix', category: 'Subscriptions' },
+            { keyword: 'rent', category: 'Hostel/Rent' }
+        ];
+
+        /**
+         * ========================================================================
+         * 2. APPLICATION STATE & PERSISTENCE
+         * ========================================================================
+         */
+        let userState = JSON.parse(localStorage.getItem('cc_user')) || {
+            name: 'Alex Chen',
+            email: 'student@campuscoin.edu',
+            role: 'student', // 'student' or 'admin'
+            academicYear: 'Sophomore',
+            monthlyAllowance: 450.00,
+            savingsGoal: 90.00,
+            overallBudgetCap: 380.00,
+            bannerSize: 'banner-standard',
+            bannerTheme: 'banner-theme-hive',
+            bannerMotto: "You're in your Sophomore Year. Tracking student canteen meals, hostel rent, textbooks, and monthly allowances."
+        };
+
+        let categoriesList = JSON.parse(localStorage.getItem('cc_categories')) || SEED_CATEGORIES;
+        let transactionsList = JSON.parse(localStorage.getItem('cc_transactions')) || SEED_TRANSACTIONS;
+        let announcementsList = JSON.parse(localStorage.getItem('cc_announcements')) || SEED_ANNOUNCEMENTS;
+        let pinnedTipsList = JSON.parse(localStorage.getItem('cc_pinnedTips')) || SEED_PINNED_TIPS;
+        let learnedRulesList = JSON.parse(localStorage.getItem('cc_learnedRules')) || SEED_LEARNED_RULES;
+
+        let isDarkMode = localStorage.getItem('cc_darkMode') === 'true';
+        let userFontSize = parseInt(localStorage.getItem('cc_fontSize')) || 16;
+
+        // Chart References
+        let chartSixMonthRef = null;
+        let chartDonutRef = null;
+
+        /**
+         * ========================================================================
+         * 3. INITIALIZATION ON DOCUMENT READY
+         * ========================================================================
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            // Apply Theme & Font Size
+            updateThemeVisuals();
+            updateFontSizeVisuals();
+
+            // Apply Banner Customizer Settings
+            applyBannerCustomizerSettings();
+
+            // Set Current Date & Timestamps
+            const todayStr = new Date().toISOString().split('T')[0];
+            const transDateInput = document.getElementById('inputModalTransDate');
+            if (transDateInput) transDateInput.value = todayStr;
+
+            const dateDisplay = document.getElementById('telemetryDateDisplay');
+            if (dateDisplay) {
+                dateDisplay.innerText = new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+            }
+
+            const repTimestamp = document.getElementById('repTxtGeneratedTimestamp');
+            if (repTimestamp) repTimestamp.innerText = new Date().toLocaleString();
+
+            // Sync User Profile Fields
+            syncUserProfileFields();
+
+            // Refresh Category Select Options
+            repopulateModalCategoryDropdown();
+
+            // Render All Views
+            renderCompleteApplication();
+
+            // Attach Event Listeners
+            bindUserInteractionEvents();
+        });
+
+        /**
+         * ========================================================================
+         * 4. BANNER CUSTOMIZATION ENGINE (Changeable Size & Themes)
+         * ========================================================================
+         */
+        function setBannerSize(sizeClass) {
+            const banner = document.getElementById('dynamicHeroBanner');
+            if (!banner) return;
+
+            banner.classList.remove('banner-compact', 'banner-standard', 'banner-heroic');
+            banner.classList.add(sizeClass);
+
+            userState.bannerSize = sizeClass;
+            saveApplicationState();
+            showNotificationToast(`Banner size updated to ${sizeClass.replace('banner-', '').toUpperCase()}`);
+        }
+
+        function setBannerTheme(themeClass) {
+            const banner = document.getElementById('dynamicHeroBanner');
+            if (!banner) return;
+
+            banner.classList.remove('banner-theme-hive', 'banner-theme-sunset', 'banner-theme-forest', 'banner-theme-cyber');
+            banner.classList.add(themeClass);
+
+            userState.bannerTheme = themeClass;
+            saveApplicationState();
+            showNotificationToast("Banner theme updated!");
+        }
+
+        function saveCustomBannerMotto() {
+            const mottoInput = document.getElementById('inputCustomBannerMotto').value.trim();
+            if (mottoInput) {
+                userState.bannerMotto = mottoInput;
+                document.getElementById('bannerSubHeading').innerText = mottoInput;
+                saveApplicationState();
+                bootstrap.Modal.getInstance(document.getElementById('modalBannerCustomizer')).hide();
+                showNotificationToast("Custom banner motto saved!");
+            }
+        }
+
+        function applyBannerCustomizerSettings() {
+            const banner = document.getElementById('dynamicHeroBanner');
+            if (!banner) return;
+
+            // Apply size
+            banner.classList.remove('banner-compact', 'banner-standard', 'banner-heroic');
+            banner.classList.add(userState.bannerSize || 'banner-standard');
+
+            // Apply theme
+            banner.classList.remove('banner-theme-hive', 'banner-theme-sunset', 'banner-theme-forest', 'banner-theme-cyber');
+            banner.classList.add(userState.bannerTheme || 'banner-theme-hive');
+
+            // Apply motto
+            if (userState.bannerMotto) {
+                document.getElementById('bannerSubHeading').innerText = userState.bannerMotto;
+                document.getElementById('inputCustomBannerMotto').value = userState.bannerMotto;
+            }
+
+            const themeSelect = document.getElementById('selectBannerTheme');
+            if (themeSelect) themeSelect.value = userState.bannerTheme || 'banner-theme-hive';
+        }
+
+        /**
+         * ========================================================================
+         * 5. NAVIGATION & TAB SWITCHER
+         * ========================================================================
+         */
+        function switchTab(tabId) {
+            // Hide all tab panes
+            document.querySelectorAll('.app-pane').forEach(pane => {
+                pane.style.display = 'none';
+            });
+
+            // Show active pane
+            const targetPane = document.getElementById(`pane-${tabId}`);
+            if (targetPane) {
+                targetPane.style.display = 'block';
+            }
+
+            // Update Tab Link Highlights
+            document.querySelectorAll('#mainTabNavList .nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            const activeTabLink = document.getElementById(`tablink-${tabId}`);
+            if (activeTabLink) activeTabLink.classList.add('active');
+
+            // Update Breadcrumb
+            const labelMap = {
+                'dashboard': 'Dashboard',
+                'transactions': 'Transactions Hub',
+                'categories': 'Manage Categories',
+                'reports': 'Reports & Analytics',
+                'budgets': 'Smart Budget & Goals',
+                'ai-insights': 'AI Financial Insights',
+                'bookmarks': 'Pinned Tips & Notes',
+                'admin': 'Admin Control Panel'
+            };
+            document.getElementById('breadcrumbCurrentTab').innerText = labelMap[tabId] || 'View';
+
+            // Refresh Charts if entering Reports
+            if (tabId === 'reports' || tabId === 'dashboard') {
+                setTimeout(renderInteractiveCharts, 120);
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * ========================================================================
+         * 6. ACCESSIBILITY CONTROLS: THEME & FONT SIZING
+         * ========================================================================
+         */
+        function updateThemeVisuals() {
+            const body = document.body;
+            const icon = document.getElementById('themeModeIcon');
+            const text = document.getElementById('themeModeText');
+
+            if (isDarkMode) {
+                body.classList.add('dark-theme');
+                if (icon) icon.className = 'fa-solid fa-sun me-1 text-warning';
+                if (text) text.innerText = 'Light';
+            } else {
+                body.classList.remove('dark-theme');
+                if (icon) icon.className = 'fa-solid fa-moon me-1 text-warning';
+                if (text) text.innerText = 'Dark';
+            }
+
+            // Update Chart Colors
+            if (chartSixMonthRef) chartSixMonthRef.update();
+            if (chartDonutRef) chartDonutRef.update();
+        }
+
+        function updateFontSizeVisuals() {
+            document.body.style.fontSize = `${userFontSize}px`;
+            localStorage.setItem('cc_fontSize', userFontSize);
+        }
+
+        /**
+         * ========================================================================
+         * 7. ROLE SWITCHING (STUDENT VS. ADMINISTRATOR)
+         * ========================================================================
+         */
+        function switchUserRole(role) {
+            if (role === 'admin') {
+                userState.role = 'admin';
+                userState.name = 'TechWiz Administrator';
+                userState.email = 'admin@campuscoin.edu';
+                document.getElementById('currentRoleTitle').innerText = 'Admin View';
+                document.querySelectorAll('.admin-tab-item').forEach(el => el.style.display = 'block');
+                switchTab('admin');
+                showNotificationToast("Switched to System Administrator Mode");
+            } else {
+                userState.role = 'student';
+                userState.name = 'Alex Chen';
+                userState.email = 'student@campuscoin.edu';
+                document.getElementById('currentRoleTitle').innerText = 'Student View';
+                document.querySelectorAll('.admin-tab-item').forEach(el => el.style.display = 'none');
+                switchTab('dashboard');
+                showNotificationToast("Switched to Student Mode (Alex Chen)");
+            }
+            saveApplicationState();
+            syncUserProfileFields();
+            renderCompleteApplication();
+        }
+
+        function restoreDefaultTestData() {
+            if (confirm("Reset Campus Coin to initial tournament demo dataset?")) {
+                localStorage.clear();
+                location.reload();
+            }
+        }
+
+        function signOutCurrentUser() {
+            alert("Signed out from session. Reloading student demo profile.");
+            switchUserRole('student');
+        }
+
+        function saveApplicationState() {
+            localStorage.setItem('cc_user', JSON.stringify(userState));
+            localStorage.setItem('cc_categories', JSON.stringify(categoriesList));
+            localStorage.setItem('cc_transactions', JSON.stringify(transactionsList));
+            localStorage.setItem('cc_announcements', JSON.stringify(announcementsList));
+            localStorage.setItem('cc_pinnedTips', JSON.stringify(pinnedTipsList));
+            localStorage.setItem('cc_learnedRules', JSON.stringify(learnedRulesList));
+        }
+
+        /**
+         * ========================================================================
+         * 8. AI CATEGORIZATION & SELF-LEARNING RULE ENGINE
+         * ========================================================================
+         */
+        const BASE_AI_KEYWORDS = {
+            'canteen': 'Food', 'cafe': 'Food', 'burger': 'Food', 'pizza': 'Food', 'lunch': 'Food', 'dinner': 'Food',
+            'starbucks': 'Food', 'groceries': 'Food', 'subway': 'Food', 'coffee': 'Food', 'mess': 'Food', 'snack': 'Food',
+            'metro': 'Transport', 'bus': 'Transport', 'uber': 'Transport', 'fuel': 'Transport', 'gas': 'Transport', 'flight': 'Transport',
+            'textbook': 'Academics', 'books': 'Academics', 'tuition': 'Academics', 'stationery': 'Academics', 'course': 'Academics', 'lab': 'Academics',
+            'rent': 'Hostel/Rent', 'hostel': 'Hostel/Rent', 'dorm': 'Hostel/Rent', 'landlord': 'Hostel/Rent',
+            'netflix': 'Subscriptions', 'spotify': 'Subscriptions', 'apple': 'Subscriptions', 'prime': 'Subscriptions', 'gym': 'Subscriptions',
+            'cinema': 'Entertainment', 'movie': 'Entertainment', 'concert': 'Entertainment', 'game': 'Entertainment', 'steam': 'Entertainment',
+            'allowance': 'Allowance', 'salary': 'Part-time Job', 'gig': 'Part-time Job', 'freelance': 'Part-time Job', 'stipend': 'Scholarship', 'scholarship': 'Scholarship'
+        };
+
+        function inspectDescriptionForCategory(text) {
+            if (!text || text.trim().length < 2) {
+                document.getElementById('aiAutoCategoryBadge').style.display = 'none';
+                return null;
+            }
+
+            const clean = text.toLowerCase().trim();
+
+            // Check Learned Rules first
+            for (let rule of learnedRulesList) {
+                if (clean.includes(rule.keyword.toLowerCase())) {
+                    renderAiSuggestionBadge(rule.category, 98);
+                    return rule.category;
+                }
+            }
+
+            // Check Base Keywords
+            for (let kw in BASE_AI_KEYWORDS) {
+                if (clean.includes(kw)) {
+                    renderAiSuggestionBadge(BASE_AI_KEYWORDS[kw], 93);
+                    return BASE_AI_KEYWORDS[kw];
+                }
+            }
+
+            document.getElementById('aiAutoCategoryBadge').style.display = 'none';
+            return null;
+        }
+
+        function renderAiSuggestionBadge(categoryName, confidence) {
+            const badge = document.getElementById('aiAutoCategoryBadge');
+            document.getElementById('lblAiAutoCategory').innerText = `${categoryName} (${confidence}%)`;
+            badge.style.display = 'block';
+            badge.dataset.suggestedCat = categoryName;
+        }
+
+        function applyAiSuggestedCategory() {
+            const suggested = document.getElementById('aiAutoCategoryBadge').dataset.suggestedCat;
+            if (suggested) {
+                document.getElementById('selectModalTransCategory').value = suggested;
+                showNotificationToast(`Applied AI category: ${suggested}`);
+            }
+        }
+
+        function teachAiRule(keyword, selectedCategory) {
+            if (!keyword || keyword.trim().length < 3) return;
+            const primaryKw = keyword.toLowerCase().trim().split(' ')[0];
+
+            const existingIndex = learnedRulesList.findIndex(r => r.keyword === primaryKw);
+            if (existingIndex >= 0) {
+                learnedRulesList[existingIndex].category = selectedCategory;
+            } else {
+                learnedRulesList.push({ keyword: primaryKw, category: selectedCategory });
+            }
+            saveApplicationState();
+            renderLearnedRulesTable();
+        }
+
+        /**
+         * ========================================================================
+         * 9. TRANSACTION CRUD & CSV BULK IMPORT
+         * ========================================================================
+         */
+        function repopulateModalCategoryDropdown() {
+            const isExpense = document.getElementById('radioTypeExpense').checked;
+            const targetType = isExpense ? 'expense' : 'income';
+
+            const catSelect = document.getElementById('selectModalTransCategory');
+            if (catSelect) {
+                catSelect.innerHTML = '';
+                categoriesList.filter(c => c.type === targetType).forEach(c => {
+                    const opt = document.createElement('option');
+                    opt.value = c.name;
+                    opt.innerText = c.name;
+                    catSelect.appendChild(opt);
+                });
+            }
+
+            // Filter dropdown in transactions view
+            const filterCat = document.getElementById('selectFilterCategory');
+            if (filterCat) {
+                filterCat.innerHTML = '<option value="all">All Categories</option>';
+                categoriesList.forEach(c => {
+                    const opt = document.createElement('option');
+                    opt.value = c.name;
+                    opt.innerText = `${c.name} (${c.type})`;
+                    filterCat.appendChild(opt);
+                });
+            }
+        }
+
+        function openLogModalWithType(type) {
+            if (type === 'income') {
+                document.getElementById('radioTypeIncome').checked = true;
+            } else {
+                document.getElementById('radioTypeExpense').checked = true;
+            }
+            repopulateModalCategoryDropdown();
+            const modal = new bootstrap.Modal(document.getElementById('modalLogTransaction'));
+            modal.show();
+        }
+
+        function saveModalTransaction() {
+            const editId = document.getElementById('hiddenEditTransId').value;
+            const type = document.getElementById('radioTypeExpense').checked ? 'expense' : 'income';
+            const desc = document.getElementById('inputModalTransDesc').value.trim();
+            const category = document.getElementById('selectModalTransCategory').value;
+            const amount = parseFloat(document.getElementById('inputModalTransAmount').value) || 0;
+            const date = document.getElementById('inputModalTransDate').value;
+            const isRecurring = document.getElementById('selectModalTransRecurring').value;
+            const notes = document.getElementById('inputModalTransNotes').value.trim();
+
+            if (editId) {
+                const idx = transactionsList.findIndex(t => t.id == editId);
+                if (idx >= 0) {
+                    transactionsList[idx] = { ...transactionsList[idx], type, desc, category, amount, date, isRecurring, notes };
+                }
+            } else {
+                const newT = {
+                    id: Date.now(),
+                    date,
+                    desc,
+                    category,
+                    type,
+                    amount,
+                    isRecurring,
+                    notes
+                };
+                transactionsList.unshift(newT);
+                teachAiRule(desc, category);
+            }
+
+            saveApplicationState();
+            bootstrap.Modal.getInstance(document.getElementById('modalLogTransaction')).hide();
+            document.getElementById('formTransactionModal').reset();
+            document.getElementById('hiddenEditTransId').value = '';
+            document.getElementById('lblTransactionModalHeading').innerHTML = '<i class="fa-solid fa-pen-to-square text-warning me-2"></i>Log Transaction';
+
+            renderCompleteApplication();
+            showNotificationToast("Transaction recorded successfully!");
+        }
+
+        function triggerEditTransaction(id) {
+            const t = transactionsList.find(x => x.id == id);
+            if (!t) return;
+
+            document.getElementById('hiddenEditTransId').value = t.id;
+            document.getElementById('lblTransactionModalHeading').innerHTML = '<i class="fa-solid fa-pen-to-square text-warning me-2"></i>Edit Transaction';
+            
+            if (t.type === 'income') {
+                document.getElementById('radioTypeIncome').checked = true;
+            } else {
+                document.getElementById('radioTypeExpense').checked = true;
+            }
+            repopulateModalCategoryDropdown();
+
+            document.getElementById('inputModalTransDesc').value = t.desc;
+            document.getElementById('selectModalTransCategory').value = t.category;
+            document.getElementById('inputModalTransAmount').value = t.amount;
+            document.getElementById('inputModalTransDate').value = t.date;
+            document.getElementById('selectModalTransRecurring').value = t.isRecurring || 'none';
+            document.getElementById('inputModalTransNotes').value = t.notes || '';
+
+            const modal = new bootstrap.Modal(document.getElementById('modalLogTransaction'));
+            modal.show();
+        }
+
+        function triggerDeleteTransaction(id) {
+            if (confirm("Delete this transaction entry?")) {
+                transactionsList = transactionsList.filter(t => t.id != id);
+                saveApplicationState();
+                renderCompleteApplication();
+                showNotificationToast("Transaction entry deleted.");
+            }
+        }
+
+        // CSV Import Handler
+        let parsedBatchCsvData = [];
+
+        function processUploadedCsvFile() {
+            const fileInput = document.getElementById('fileCsvInput');
+            if (!fileInput.files || fileInput.files.length === 0) {
+                alert("Please select a .csv file first.");
+                return;
+            }
+
+            const file = fileInput.files[0];
+            const reader = new FileReader();
+
+            reader.onload = function(e) {
+                const text = e.target.result;
+                const lines = text.split('\n').filter(l => l.trim().length > 0);
+                if (lines.length < 2) {
+                    alert("CSV file seems empty.");
+                    return;
+                }
+
+                parsedBatchCsvData = [];
+                const tbody = document.getElementById('tbodyCsvPreview');
+                tbody.innerHTML = '';
+                const startIdx = lines[0].toLowerCase().includes('date') ? 1 : 0;
+
+                for (let i = startIdx; i < lines.length; i++) {
+                    const cols = lines[i].split(',').map(c => c.trim().replace(/^"|"$/g, ''));
+                    if (cols.length >= 4) {
+                        const date = cols[0];
+                        const desc = cols[1];
+                        const type = cols[2].toLowerCase() === 'income' ? 'income' : 'expense';
+                        const amount = parseFloat(cols[3]) || 0;
+
+                        let autoCat = type === 'income' ? 'Allowance' : 'Food';
+                        const predicted = inspectDescriptionForCategory(desc);
+                        if (predicted) autoCat = predicted;
+
+                        const item = { id: Date.now() + i, date, desc, type, amount, category: autoCat, isRecurring: 'none', notes: 'Imported via CSV' };
+                        parsedBatchCsvData.push(item);
+
+                        tbody.innerHTML += `
+                            <tr>
+                                <td>${date}</td>
+                                <td class="fw-semibold">${desc}</td>
+                                <td><span class="badge ${type==='income'?'bg-success':'bg-danger'}">${type.toUpperCase()}</span></td>
+                                <td class="fw-bold">$${amount.toFixed(2)}</td>
+                                <td><span class="badge bg-warning text-dark">${autoCat}</span></td>
+                            </tr>
+                        `;
+                    }
+                }
+
+                document.getElementById('lblCsvBatchCount').innerText = `${parsedBatchCsvData.length} records parsed with AI categories`;
+                document.getElementById('containerCsvBatchPreview').style.display = 'block';
+            };
+
+            reader.readAsText(file);
+        }
+
+        function commitBatchCsvData() {
+            if (parsedBatchCsvData.length === 0) return;
+            transactionsList.unshift(...parsedBatchCsvData);
+            saveApplicationState();
+            parsedBatchCsvData = [];
+            document.getElementById('containerCsvBatchPreview').style.display = 'none';
+            document.getElementById('fileCsvInput').value = '';
+            bootstrap.Modal.getInstance(document.getElementById('modalBulkCsvImport')).hide();
+
+            renderCompleteApplication();
+            confetti({ particleCount: 75, spread: 60 });
+            showNotificationToast("Bulk student transactions imported and categorized!");
+        }
+
+        function downloadSampleCsvTemplate() {
+            const csvData = "Date,Description,Type,Amount\n" +
+                "2026-09-01,Monthly Allowance from Parents,income,450.00\n" +
+                "2026-09-02,Campus Bookstore Chemistry Textbook,expense,65.50\n" +
+                "2026-09-03,Campus Canteen Lunch,expense,12.50\n" +
+                "2026-09-05,City Metro Pass Monthly,expense,45.00\n" +
+                "2026-09-07,Freelance Web Tutoring Gig,income,120.00\n" +
+                "2026-09-08,Spotify Student Subscription,expense,5.99\n" +
+                "2026-09-10,Hostel Room Rent Share,expense,150.00\n" +
+                "2026-09-12,Starbucks Study Session Coffee,expense,8.75";
+
+            const uri = encodeURI("data:text/csv;charset=utf-8," + csvData);
+            const a = document.createElement("a");
+            a.setAttribute("href", uri);
+            a.setAttribute("download", "sample_student_transactions.csv");
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        /**
+         * ========================================================================
+         * 10. CATEGORY MANAGEMENT ('Manage Own Categories')
+         * ========================================================================
+         */
+        function handleCreateCustomCategory() {
+            const type = document.getElementById('newCatTypeSelect').value;
+            const name = document.getElementById('newCatNameInput').value.trim();
+            const budget = parseFloat(document.getElementById('newCatBudgetInput').value) || 0;
+
+            if (!name) return;
+
+            if (categoriesList.some(c => c.name.toLowerCase() === name.toLowerCase())) {
+                alert("A category with this name already exists.");
+                return;
+            }
+
+            categoriesList.push({
+                id: Date.now(),
+                name,
+                type,
+                isDefault: false,
+                budget
+            });
+
+            saveApplicationState();
+            repopulateModalCategoryDropdown();
+            renderCategoriesTables();
+            renderCategoryBudgetMeters();
+            document.getElementById('formCreateCustomCategory').reset();
+            showNotificationToast(`Category '${name}' created!`);
+        }
+
+        function triggerDeleteCategory(id) {
+            const cat = categoriesList.find(c => c.id == id);
+            if (!cat) return;
+
+            if (cat.isDefault && userState.role !== 'admin') {
+                alert("System default categories cannot be removed by students.");
+                return;
+            }
+
+            if (confirm(`Delete category '${cat.name}'?`)) {
+                categoriesList = categoriesList.filter(c => c.id != id);
+                saveApplicationState();
+                repopulateModalCategoryDropdown();
+                renderCategoriesTables();
+                renderCategoryBudgetMeters();
+                showNotificationToast(`Category '${cat.name}' deleted.`);
+            }
+        }
+
+        function renderCategoriesTables() {
+            document.getElementById('badgeCategoriesCount').innerText = `${categoriesList.length} Categories`;
+            const tbodyIncome = document.getElementById('tbodyIncomeCategories');
+            const tbodyExpense = document.getElementById('tbodyExpenseCategories');
+            tbodyIncome.innerHTML = '';
+            tbodyExpense.innerHTML = '';
+
+            categoriesList.forEach(c => {
+                const originPill = c.isDefault ? '<span class="badge bg-secondary">System Default</span>' : '<span class="badge bg-warning text-dark">Custom</span>';
+                const deleteAction = `<button class="btn btn-sm btn-outline-danger border-0" onclick="triggerDeleteCategory(${c.id})"><i class="fa-solid fa-trash"></i></button>`;
+
+                if (c.type === 'income') {
+                    tbodyIncome.innerHTML += `
+                        <tr>
+                            <td class="fw-semibold"><i class="fa-solid fa-tag text-success me-2"></i>${c.name}</td>
+                            <td>${originPill}</td>
+                            <td class="text-end">${deleteAction}</td>
+                        </tr>
+                    `;
+                } else {
+                    tbodyExpense.innerHTML += `
+                        <tr>
+                            <td class="fw-semibold"><i class="fa-solid fa-tag text-danger me-2"></i>${c.name}</td>
+                            <td>${originPill}</td>
+                            <td><strong>$${(c.budget || 0).toFixed(2)}</strong></td>
+                            <td class="text-end">${deleteAction}</td>
+                        </tr>
+                    `;
+                }
+            });
+        }
+
+        /**
+         * ========================================================================
+         * 11. DASHBOARD & ANALYTICS RENDERING
+         * ========================================================================
+         */
+        function renderCompleteApplication() {
+            renderDashboardExecutiveMetrics();
+            renderTransactionsListTable();
+            renderCategoriesTables();
+            renderCategoryBudgetMeters();
+            renderAiObservationsAndTips();
+            renderPinnedCards();
+            renderLearnedRulesTable();
+            renderAdminSubsystem();
+            renderAnnouncementsTopBanner();
+            renderInteractiveCharts();
+        }
+
+        function renderDashboardExecutiveMetrics() {
+            const currentMonthKey = '2026-09';
+            let sumIncome = 0;
+            let sumExpense = 0;
+            let catSpendMap = {};
+            let countInc = 0;
+            let countExp = 0;
+
+            transactionsList.forEach(t => {
+                if (t.date.startsWith(currentMonthKey)) {
+                    if (t.type === 'income') {
+                        sumIncome += t.amount;
+                        countInc++;
+                    } else {
+                        sumExpense += t.amount;
+                        countExp++;
+                        catSpendMap[t.category] = (catSpendMap[t.category] || 0) + t.amount;
+                    }
+                }
+            });
+
+            const netMargin = sumIncome - sumExpense;
+
+            // Stat Cards
+            document.getElementById('metricIncomeVal').innerText = sumIncome.toFixed(2);
+            document.getElementById('metricExpenseVal').innerText = sumExpense.toFixed(2);
+            document.getElementById('metricBalanceVal').innerText = netMargin.toFixed(2);
+            document.getElementById('metricIncomeSubtext').innerText = `${countInc} income deposits recorded`;
+            document.getElementById('metricExpenseSubtext').innerText = `${countExp} expense entries recorded`;
+
+            const colorBalance = document.getElementById('metricBalanceValColor');
+            if (netMargin >= 0) {
+                colorBalance.className = 'fw-bold mb-0 text-success';
+                document.getElementById('metricBalancePace').innerText = 'Healthy student margin';
+            } else {
+                colorBalance.className = 'fw-bold mb-0 text-danger';
+                document.getElementById('metricBalancePace').innerText = 'Deficit: Outflow exceeds income';
+            }
+
+            // Savings Goal
+            const targetSavings = userState.savingsGoal || 90.00;
+            const actualSavings = Math.max(netMargin, 0);
+            const savingsPercent = Math.min(Math.round((actualSavings / targetSavings) * 100), 100);
+            document.getElementById('metricSavingsGoalPercent').innerText = savingsPercent;
+            document.getElementById('metricSavingsProgressBar').style.width = `${savingsPercent}%`;
+            document.getElementById('metricSavedAmount').innerText = actualSavings.toFixed(0);
+            document.getElementById('metricSavingsTarget').innerText = targetSavings.toFixed(0);
+
+            // Budget vs Actual Meter
+            const cap = userState.overallBudgetCap || 380.00;
+            const pctUsed = cap > 0 ? (sumExpense / cap) * 100 : 0;
+            const roundedPct = Math.min(pctUsed, 100).toFixed(0);
+
+            document.getElementById('txtActualSpend').innerText = sumExpense.toFixed(2);
+            document.getElementById('txtAllocatedCap').innerText = cap.toFixed(2);
+            document.getElementById('badgeBudgetConsumption').innerText = `${roundedPct}% Used`;
+
+            const mainBar = document.getElementById('progressMainBudgetBar');
+            mainBar.style.width = `${roundedPct}%`;
+
+            // Alerts Triggering
+            const alertArea = document.getElementById('bannerBudgetAlertContainer');
+            alertArea.innerHTML = '';
+
+            if (pctUsed >= 100) {
+                mainBar.className = 'progress-bar progress-bar-striped progress-bar-animated bg-danger';
+                alertArea.innerHTML = `
+                    <div class="alert alert-danger alert-dismissible fade show fw-bold shadow-sm d-flex align-items-center mb-0" role="alert">
+                        <i class="fa-solid fa-triangle-exclamation fs-3 me-3"></i>
+                        <div>
+                            <strong>CRITICAL OVERSPEND ALERT:</strong> You have reached or exceeded your monthly budget cap of 
+                            $${cap.toFixed(2)} (Spent: $${sumExpense.toFixed(2)}). Consider pausing discretionary purchases!
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                `;
+            } else if (pctUsed >= 80) {
+                mainBar.className = 'progress-bar progress-bar-striped progress-bar-animated bg-warning text-dark';
+                alertArea.innerHTML = `
+                    <div class="alert alert-warning alert-dismissible fade show fw-bold shadow-sm d-flex align-items-center mb-0" role="alert">
+                        <i class="fa-solid fa-circle-exclamation fs-3 me-3 text-warning"></i>
+                        <div>
+                            <strong>BUDGET WARNING:</strong> You have consumed ${roundedPct}% of your monthly allowance allocation. 
+                            Remaining buffer: $${(cap - sumExpense).toFixed(2)}.
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                `;
+            } else {
+                mainBar.className = 'progress-bar progress-bar-striped progress-bar-animated bg-success';
+            }
+
+            // Month's Top Category Calculation
+            let topCat = 'Food';
+            let topAmount = 0;
+            for (let c in catSpendMap) {
+                if (catSpendMap[c] > topAmount) {
+                    topAmount = catSpendMap[c];
+                    topCat = c;
+                }
+            }
+            document.getElementById('lblHighestCategory').innerText = `${topCat} ($${topAmount.toFixed(2)})`;
+            document.getElementById('badgeDonutTopCat').innerText = topCat;
+
+            const topCatPct = sumExpense > 0 ? Math.round((topAmount / sumExpense) * 100) : 0;
+            document.getElementById('lblTopCatPercentage').innerText = `${topCatPct}%`;
+
+            // Top Category Mini Progress list
+            const miniList = document.getElementById('containerTopCategoryMeters');
+            miniList.innerHTML = '';
+            const sortedEntries = Object.entries(catSpendMap).sort((a,b) => b[1] - a[1]).slice(0, 3);
+            sortedEntries.forEach(([name, spent]) => {
+                const catObj = categoriesList.find(c => c.name === name);
+                const limit = (catObj && catObj.budget > 0) ? catObj.budget : 100;
+                const p = Math.min(Math.round((spent / limit) * 100), 100);
+                miniList.innerHTML += `
+                    <div class="mb-2">
+                        <div class="d-flex justify-content-between small">
+                            <span><strong>${name}</strong> ($${spent.toFixed(2)} / $${limit.toFixed(2)})</span>
+                            <span class="${p >= 100 ? 'text-danger fw-bold' : 'text-sub-custom'}">${p}%</span>
+                        </div>
+                        <div class="progress" style="height: 6px;">
+                            <div class="progress-bar ${p>=100?'bg-danger':p>=80?'bg-warning':'bg-warning'}" style="width: ${p}%;"></div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // Recent 6 transactions on Dashboard
+            const recentTbody = document.getElementById('tbodyRecentTransactions');
+            recentTbody.innerHTML = '';
+            transactionsList.slice(0, 6).forEach(t => {
+                const isRecurringTag = t.isRecurring && t.isRecurring !== 'none' ? `<span class="badge bg-info bg-opacity-25 text-info border border-info ms-1"><i class="fa-solid fa-repeat me-1"></i>${t.isRecurring}</span>` : '<span class="text-sub-custom small">One-time</span>';
+                recentTbody.innerHTML += `
+                    <tr>
+                        <td class="small">${t.date}</td>
+                        <td class="fw-semibold">${t.desc}</td>
+                        <td><span class="badge bg-surface-custom border text-body">${t.category}</span></td>
+                        <td>${isRecurringTag}</td>
+                        <td><span class="badge ${t.type==='income'?'bg-success':'bg-danger'}">${t.type.toUpperCase()}</span></td>
+                        <td class="fw-bold text-end ${t.type==='income'?'text-success':'text-danger'}">
+                            ${t.type==='income'?'+':'-'}$${t.amount.toFixed(2)}
+                        </td>
+                        <td class="text-center">
+                            <button class="btn btn-sm btn-link text-warning p-0 me-2" onclick="triggerEditTransaction(${t.id})"><i class="fa-solid fa-pencil"></i></button>
+                            <button class="btn btn-sm btn-link text-danger p-0" onclick="triggerDeleteTransaction(${t.id})"><i class="fa-solid fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function renderTransactionsListTable() {
+            const tbody = document.getElementById('tbodyFullTransactions');
+            tbody.innerHTML = '';
+
+            const searchVal = document.getElementById('txtSearchTransactions').value.toLowerCase().trim();
+            const typeVal = document.getElementById('selectFilterType').value;
+            const catVal = document.getElementById('selectFilterCategory').value;
+
+            // Anomaly Detection: Outlier > 2.5x mean expense
+            const expAmounts = transactionsList.filter(t => t.type === 'expense').map(t => t.amount);
+            const avgOutflow = expAmounts.length > 0 ? (expAmounts.reduce((a,b)=>a+b, 0) / expAmounts.length) : 50;
+
+            let filtered = transactionsList.filter(t => {
+                const matchSearch = !searchVal || t.desc.toLowerCase().includes(searchVal) || (t.notes && t.notes.toLowerCase().includes(searchVal));
+                const matchType = typeVal === 'all' || t.type === typeVal;
+                const matchCat = catVal === 'all' || t.category === catVal;
+                return matchSearch && matchType && matchCat;
+            });
+
+            filtered.sort((a,b) => new Date(b.date) - new Date(a.date));
+            document.getElementById('txtTransactionsSummaryCount').innerText = `Showing ${filtered.length} of ${transactionsList.length} transactions`;
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="text-center text-sub-custom py-4">No matching records found.</td></tr>`;
+                return;
+            }
+
+            filtered.forEach(t => {
+                const isOutlier = t.type === 'expense' && t.amount > (avgOutflow * 2.5);
+                const flagBadge = isOutlier ? '<span class="outlier-flag ms-1"><i class="fa-solid fa-triangle-exclamation me-1"></i>Large Outlier</span>' : '';
+                const recurringBadge = t.isRecurring && t.isRecurring !== 'none' ? `<span class="badge bg-info bg-opacity-25 text-info border border-info ms-1"><i class="fa-solid fa-repeat me-1"></i>${t.isRecurring}</span>` : '<span class="text-sub-custom small">One-time</span>';
+
+                tbody.innerHTML += `
+                    <tr>
+                        <td class="small">${t.date}</td>
+                        <td>
+                            <div class="fw-semibold">${t.desc} ${flagBadge}</div>
+                            ${t.notes ? `<div class="small text-sub-custom"><i class="fa-solid fa-note-sticky me-1"></i>${t.notes}</div>` : ''}
+                        </td>
+                        <td><span class="badge bg-surface-custom border text-body">${t.category}</span></td>
+                        <td>${recurringBadge}</td>
+                        <td><span class="badge ${t.type==='income'?'bg-success-subtle text-success border border-success':'bg-danger-subtle text-danger border border-danger'}">${t.type.toUpperCase()}</span></td>
+                        <td class="fw-bold text-end ${t.type==='income'?'text-success':'text-danger'}">
+                            ${t.type==='income'?'+':'-'}$${t.amount.toFixed(2)}
+                        </td>
+                        <td class="text-center">
+                            <button class="btn btn-sm btn-link text-warning p-1" onclick="triggerEditTransaction(${t.id})"><i class="fa-solid fa-pencil"></i></button>
+                            <button class="btn btn-sm btn-link text-danger p-1" onclick="triggerDeleteTransaction(${t.id})"><i class="fa-solid fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function clearTransactionFilters() {
+            document.getElementById('txtSearchTransactions').value = '';
+            document.getElementById('selectFilterType').value = 'all';
+            document.getElementById('selectFilterCategory').value = 'all';
+            renderTransactionsListTable();
+        }
+
+        /**
+         * ========================================================================
+         * 12. CATEGORY BUDGET METERS & SMART BUDGET TAB
+         * ========================================================================
+         */
+        function renderCategoryBudgetMeters() {
+            const container = document.getElementById('containerCategoryBudgetCards');
+            container.innerHTML = '';
+
+            const expenses = categoriesList.filter(c => c.type === 'expense');
+
+            expenses.forEach(cat => {
+                const totalSpent = transactionsList
+                    .filter(t => t.category === cat.name && t.type === 'expense' && t.date.startsWith('2026-09'))
+                    .reduce((sum, t) => sum + t.amount, 0);
+
+                const cap = cat.budget || 50.00;
+                const pct = Math.round((totalSpent / cap) * 100);
+                const isOver = totalSpent >= cap;
+                const isWarning = pct >= 80 && !isOver;
+
+                let barColor = 'bg-success';
+                let pill = '<span class="badge bg-success">Within Cap</span>';
+
+                if (isOver) {
+                    barColor = 'bg-danger';
+                    pill = '<span class="badge bg-danger">Cap Exceeded!</span>';
+                } else if (isWarning) {
+                    barColor = 'bg-warning text-dark';
+                    pill = '<span class="badge bg-warning text-dark">Nearing Cap</span>';
+                }
+
+                container.innerHTML += `
+                    <div class="p-3 bg-surface-custom rounded-3 border mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="fw-bold"><i class="fa-solid fa-tag text-warning me-1"></i>${cat.name}</span>
+                            <div>
+                                ${pill}
+                                <span class="fw-bold ms-2 ${isOver?'text-danger':''}">${pct}%</span>
+                            </div>
+                        </div>
+                        <div class="progress mb-2" style="height: 10px;">
+                            <div class="progress-bar ${barColor}" style="width: ${Math.min(pct, 100)}%;"></div>
+                        </div>
+                        <div class="d-flex justify-content-between small text-sub-custom">
+                            <span>Spent: <strong>$${totalSpent.toFixed(2)}</strong></span>
+                            <span>Limit Cap: <strong>$${cap.toFixed(2)}</strong></span>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        /**
+         * ========================================================================
+         * 13. INTERACTIVE CHART.JS VISUALIZATIONS
+         * ========================================================================
+         */
+        function renderInteractiveCharts() {
+            const textColor = isDarkMode ? '#cbd5e1' : '#475569';
+            const gridColor = isDarkMode ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)';
+
+            // 1. Month's Top Category Donut Chart (Dashboard)
+            const catTotals = {};
+            transactionsList.filter(t => t.type === 'expense' && t.date.startsWith('2026-09')).forEach(t => {
+                catTotals[t.category] = (catTotals[t.category] || 0) + t.amount;
+            });
+
+            const labels = Object.keys(catTotals);
+            const values = Object.values(catTotals);
+
+            const canvasDonut = document.getElementById('chartDonutTopCategory');
+            if (canvasDonut) {
+                const ctxDonut = canvasDonut.getContext('2d');
+                if (chartDonutRef) chartDonutRef.destroy();
+
+                chartDonutRef = new Chart(ctxDonut, {
+                    type: 'doughnut',
+                    data: {
+                        labels: labels.length > 0 ? labels : ['Food', 'Transport', 'Rent', 'Academics'],
+                        datasets: [{
+                            data: values.length > 0 ? values : [85, 45, 150, 58],
+                            backgroundColor: ['#f59e0b', '#0ea5e9', '#8b5cf6', '#10b981', '#ec4899', '#f97316', '#64748b']
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'bottom', labels: { color: textColor, boxWidth: 10, font: { size: 11 } } }
+                        }
+                    }
+                });
+            }
+
+            // 2. 6-Month Income vs Expense Trend Chart (Reports Tab)
+            const canvasTrend = document.getElementById('chartSixMonthTrend');
+            if (canvasTrend) {
+                const ctxTrend = canvasTrend.getContext('2d');
+                if (chartSixMonthRef) chartSixMonthRef.destroy();
+
+                chartSixMonthRef = new Chart(ctxTrend, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep 2026'],
+                        datasets: [
+                            {
+                                label: 'Income ($)',
+                                data: [450, 480, 500, 450, 550, 585],
+                                backgroundColor: '#10b981',
+                                borderRadius: 6
+                            },
+                            {
+                                label: 'Expense ($)',
+                                data: [340, 390, 410, 375, 440, 348.48],
+                                backgroundColor: '#ef4444',
+                                borderRadius: 6
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'top', labels: { color: textColor } }
+                        },
+                        scales: {
+                            x: { grid: { color: gridColor }, ticks: { color: textColor } },
+                            y: { grid: { color: gridColor }, ticks: { color: textColor }, beginAtZero: true }
+                        }
+                    }
+                });
+            }
+
+            // Weekly summary rows & forecast
+            renderWeeklyVelocityTable();
+        }
+
+        function renderWeeklyVelocityTable() {
+            const table = document.getElementById('tbodyWeeklyVelocity');
+            if (!table) return;
+
+            table.innerHTML = `
+                <tr>
+                    <td><strong>Week 1 (Sep 1-7)</strong></td>
+                    <td class="text-danger fw-bold">$220.50</td>
+                    <td>$31.50/day</td>
+                    <td><span class="badge bg-warning text-dark">High (Rent/Pass)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Week 2 (Sep 8-14)</strong></td>
+                    <td class="text-danger fw-bold">$64.99</td>
+                    <td>$9.28/day</td>
+                    <td><span class="badge bg-success">Under Baseline</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Week 3 (Sep 15-21)</strong></td>
+                    <td class="text-danger fw-bold">$62.99</td>
+                    <td>$8.99/day</td>
+                    <td><span class="badge bg-success">Balanced</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Week 4 (Projected)</strong></td>
+                    <td class="text-danger fw-bold">~$45.00</td>
+                    <td>~$6.42/day</td>
+                    <td><span class="badge bg-info">Safe Zone</span></td>
+                </tr>
+            `;
+
+            const fixedOutflow = transactionsList.filter(t => t.type === 'expense' && t.isRecurring && t.isRecurring !== 'none').reduce((sum, t) => sum + t.amount, 0);
+            const totalProjected = fixedOutflow + 155.00;
+            document.getElementById('forecastValProjectedTotal').innerText = totalProjected.toFixed(2);
+            document.getElementById('forecastValRecurring').innerText = fixedOutflow.toFixed(2);
+            document.getElementById('forecastValDailyBurn').innerText = (totalProjected / 30).toFixed(2);
+        }
+
+        /**
+         * ========================================================================
+         * 14. AI FINANCIAL COACH, INSIGHTS & PINNING
+         * ========================================================================
+         */
+        function renderAiObservationsAndTips() {
+            const foodSpend = transactionsList.filter(t => t.category === 'Food' && t.type === 'expense' && t.date.startsWith('2026-09')).reduce((s,t)=>s+t.amount,0);
+
+            const observation = `Dining & food outlay reached $${foodSpend.toFixed(2)} this month, exhibiting a 32% growth above your historical average. Multiple off-campus deliveries were noted during midterm project week.`;
+            const advice = `Actionable Tip: Allocating a $25 weekly cap on restaurant food delivery and taking advantage of student canteen lunch passes saves ~$55/month toward your emergency fund.`;
+
+            document.getElementById('txtAiObservationBody').innerText = observation;
+            document.getElementById('txtAiActionAdvice').innerText = advice;
+            document.getElementById('txtCoachObservation').innerText = observation;
+            document.getElementById('txtCoachAction').innerText = advice;
+
+            // Historical stored entries
+            const historyList = document.getElementById('containerStoredHistoryList');
+            if (historyList) {
+                historyList.innerHTML = `
+                    <div class="list-group-item bg-transparent px-0 py-2 border-bottom">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <strong class="small text-warning">August 2026 Analysis</strong>
+                            <span class="badge bg-success bg-opacity-25 text-success">Target Achieved</span>
+                        </div>
+                        <p class="small text-sub-custom mb-0">Total outflow was held within 85% of allowance cap. You successfully stashed $82.50 into your savings reserve.</p>
+                    </div>
+                    <div class="list-group-item bg-transparent px-0 py-2 border-bottom">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <strong class="small text-warning">July 2026 Analysis</strong>
+                            <span class="badge bg-secondary">Summer Term</span>
+                        </div>
+                        <p class="small text-sub-custom mb-0">Moderate campus dining outlays. Steady transit pass utilization noticed.</p>
+                    </div>
+                `;
+            }
+        }
+
+        function refreshAiCoachingAnalysis() {
+            showNotificationToast("AI analyzing latest spending telemetry...");
+            setTimeout(() => {
+                renderAiObservationsAndTips();
+                confetti({ particleCount: 50, spread: 50 });
+                showNotificationToast("AI Financial Insights refreshed!");
+            }, 450);
+        }
+
+        function pinDashboardAiTip() {
+            const newTip = {
+                id: Date.now(),
+                title: 'AI Smart Spending Coaching',
+                text: document.getElementById('txtAiActionAdvice').innerText,
+                date: new Date().toISOString().split('T')[0]
+            };
+            pinnedTipsList.unshift(newTip);
+            saveApplicationState();
+            renderPinnedCards();
+            showNotificationToast("Coaching advice pinned to Bookmarks!");
+        }
+
+        function renderPinnedCards() {
+            document.getElementById('badgePinnedCount').innerText = pinnedTipsList.length;
+            const container = document.getElementById('containerPinnedCards');
+            if (!container) return;
+
+            container.innerHTML = '';
+            if (pinnedTipsList.length === 0) {
+                container.innerHTML = '<div class="col-12 text-center text-sub-custom py-4">No pinned tips or bookmarks yet.</div>';
+                return;
+            }
+
+            pinnedTipsList.forEach(tip => {
+                container.innerHTML += `
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card-bee p-3 h-100 d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="badge bg-warning text-dark"><i class="fa-solid fa-bookmark me-1"></i>Saved</span>
+                                    <span class="small text-sub-custom">${tip.date}</span>
+                                </div>
+                                <h6 class="fw-bold mb-2">${tip.title}</h6>
+                                <p class="small text-sub-custom mb-3">${tip.text}</p>
+                            </div>
+                            <div class="text-end">
+                                <button class="btn btn-sm btn-outline-danger border-0" onclick="triggerDismissPinnedTip(${tip.id})">
+                                    <i class="fa-solid fa-trash me-1"></i> Dismiss
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function triggerDismissPinnedTip(id) {
+            pinnedTipsList = pinnedTipsList.filter(t => t.id != id);
+            saveApplicationState();
+            renderPinnedCards();
+            showNotificationToast("Bookmark removed.");
+        }
+
+        function renderLearnedRulesTable() {
+            const tbody = document.getElementById('tbodyLearnedRules');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+
+            learnedRulesList.forEach((r, idx) => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td><code>${r.keyword}</code></td>
+                        <td><span class="badge bg-warning text-dark">${r.category}</span></td>
+                        <td class="text-end">
+                            <button class="btn btn-sm btn-link text-danger p-0" onclick="deleteLearnedRuleItem(${idx})"><i class="fa-solid fa-xmark"></i></button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function deleteLearnedRuleItem(idx) {
+            learnedRulesList.splice(idx, 1);
+            saveApplicationState();
+            renderLearnedRulesTable();
+        }
+
+        /**
+         * ========================================================================
+         * 15. ADMINISTRATOR SUBSYSTEM
+         * ========================================================================
+         */
+        function renderAdminSubsystem() {
+            document.getElementById('adminTxtTotalLogged').innerText = transactionsList.length;
+            const totalOutflow = transactionsList.filter(t => t.type === 'expense').reduce((s,t)=>s+t.amount, 0);
+            document.getElementById('adminTxtGlobalVolume').innerText = totalOutflow.toFixed(2);
+
+            // Default Categories
+            const tbodyCats = document.getElementById('tbodyAdminDefaultCategories');
+            tbodyCats.innerHTML = '';
+            categoriesList.filter(c => c.isDefault).forEach(c => {
+                tbodyCats.innerHTML += `
+                    <tr>
+                        <td class="fw-semibold">${c.name}</td>
+                        <td><span class="badge ${c.type==='income'?'bg-success':'bg-danger'}">${c.type}</span></td>
+                        <td><span class="badge bg-success bg-opacity-25 text-success">Active Default</span></td>
+                        <td class="text-end">
+                            <button class="btn btn-sm btn-outline-warning py-0 px-2" onclick="alert('Configured default category ${c.name}')">Settings</button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            // Announcements Table
+            const tbodyAnn = document.getElementById('tbodyAdminAnnouncements');
+            tbodyAnn.innerHTML = '';
+            announcementsList.forEach(a => {
+                tbodyAnn.innerHTML += `
+                    <tr>
+                        <td class="fw-semibold">${a.title}</td>
+                        <td class="small text-sub-custom">${a.content}</td>
+                        <td><span class="badge bg-warning text-dark">${a.priority}</span></td>
+                        <td><span class="badge bg-success">Live</span></td>
+                        <td class="text-end">
+                            <button class="btn btn-sm btn-outline-danger border-0" onclick="triggerDeleteAnnouncement(${a.id})"><i class="fa-solid fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            // Users Table
+            const tbodyUsers = document.getElementById('tbodyAdminUserAccounts');
+            tbodyUsers.innerHTML = `
+                <tr>
+                    <td><strong>Alex Chen</strong></td>
+                    <td>student@campuscoin.edu</td>
+                    <td>Sophomore</td>
+                    <td><span class="badge bg-success">Active</span></td>
+                    <td class="text-end">
+                        <button class="btn btn-sm btn-outline-secondary py-0 px-2" onclick="alert('Password reset link sent to student@campuscoin.edu')">Reset Pass</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Sara Khan</strong></td>
+                    <td>sara.k@campuscoin.edu</td>
+                    <td>Junior</td>
+                    <td><span class="badge bg-success">Active</span></td>
+                    <td class="text-end">
+                        <button class="btn btn-sm btn-outline-secondary py-0 px-2" onclick="alert('Password reset link sent to sara.k@campuscoin.edu')">Reset Pass</button>
+                    </td>
+                </tr>
+            `;
+        }
+
+        function adminPromptAddDefaultCategory() {
+            const name = prompt("Enter new default category name:");
+            if (name && name.trim()) {
+                const isExp = confirm("Click OK for Expense, Cancel for Income");
+                categoriesList.push({ id: Date.now(), name: name.trim(), type: isExp ? 'expense' : 'income', isDefault: true, budget: 50.00 });
+                saveApplicationState();
+                renderCompleteApplication();
+                showNotificationToast(`Default category '${name}' created!`);
+            }
+        }
+
+        function triggerDeleteAnnouncement(id) {
+            announcementsList = announcementsList.filter(a => a.id != id);
+            saveApplicationState();
+            renderAnnouncementsTopBanner();
+            renderAdminSubsystem();
+            showNotificationToast("Announcement removed.");
+        }
+
+        function renderAnnouncementsTopBanner() {
+            const container = document.getElementById('bannerAnnouncementContainer');
+            container.innerHTML = '';
+
+            const live = announcementsList.filter(a => a.active);
+            if (live.length > 0) {
+                const topA = live[0];
+                container.innerHTML = `
+                    <div class="alert alert-warning alert-dismissible fade show fw-bold shadow-sm d-flex align-items-center mb-0" role="alert">
+                        <i class="fa-solid fa-bullhorn fs-4 me-3 text-warning"></i>
+                        <div>
+                            <strong>${topA.title}</strong> — <span class="fw-normal">${topA.content}</span>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                `;
+            }
+        }
+
+        /**
+         * ========================================================================
+         * 16. EXPORTING & SHARING UTILITIES
+         * ========================================================================
+         */
+        function generatePdfStatement() {
+            const element = document.getElementById('printableReportArea');
+            const opt = {
+                margin: 0.5,
+                filename: `CampusCoin_Statement_${userState.name.replace(' ','_')}_Sep2026.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+            };
+            html2pdf().set(opt).from(element).save();
+            showNotificationToast("Generating PDF download...");
+        }
+
+        function copyReportClipboardSummary() {
+            const summary = `Campus Coin Report for ${userState.name} (Sep 2026): Total Income: $585.00 | Total Expenses: $348.48 | Net Balance: $236.52. Managed via NextGen BudgetBee.`;
+            navigator.clipboard.writeText(summary);
+            showNotificationToast("Report summary copied to clipboard!");
+        }
+
+        function sendSummaryMailto() {
+            const email = document.getElementById('inputShareRecipientEmail').value;
+            const subject = encodeURIComponent(`Campus Coin Financial Statement - ${userState.name}`);
+            const body = encodeURIComponent(`Hi,\n\nHere is my monthly student expense summary generated via Campus Coin:\n- Net Savings: $236.52\n- Savings Goal: Achieved (100%)\n- Top Category: Food & Rent\n\nBest,\n${userState.name}`);
+            window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+        }
+
+        function syncUserProfileFields() {
+            document.getElementById('labelNavUserName').innerText = userState.name;
+            document.getElementById('bannerGreetingHeading').innerText = `Good Day, ${userState.name.split(' ')[0]}! 🐝`;
+            
+            // Profile inputs
+            document.getElementById('profileNameInput').value = userState.name;
+            document.getElementById('profileAcademicYearSelect').value = userState.academicYear;
+            document.getElementById('profileAllowanceInput').value = userState.monthlyAllowance;
+            document.getElementById('profileSavingsGoalInput').value = userState.savingsGoal;
+
+            // Budget Form inputs
+            document.getElementById('budgetCapInput').value = userState.overallBudgetCap;
+            document.getElementById('savingsGoalInput').value = userState.savingsGoal;
+            document.getElementById('allowanceBaselineInput').value = userState.monthlyAllowance;
+
+            // Report Header
+            document.getElementById('repTxtStudentName').innerText = userState.name;
+            document.getElementById('repTxtAcademicYear').innerText = userState.academicYear;
+        }
+
+        /**
+         * ========================================================================
+         * 17. EVENT BINDINGS
+         * ========================================================================
+         */
+        function bindUserInteractionEvents() {
+            // Theme Toggle
+            document.getElementById('btnThemeToggle').addEventListener('click', () => {
+                isDarkMode = !isDarkMode;
+                localStorage.setItem('cc_darkMode', isDarkMode);
+                updateThemeVisuals();
+            });
+
+            // Font Sizing Controls
+            document.getElementById('btnTextInc').addEventListener('click', () => {
+                if (userFontSize < 21) { userFontSize += 1; updateFontSizeVisuals(); }
+            });
+            document.getElementById('btnTextDec').addEventListener('click', () => {
+                if (userFontSize > 13) { userFontSize -= 1; updateFontSizeVisuals(); }
+            });
+            document.getElementById('btnTextReset').addEventListener('click', () => {
+                userFontSize = 16;
+                updateFontSizeVisuals();
+            });
+
+            // Live Description AI Typing
+            document.getElementById('inputModalTransDesc').addEventListener('input', (e) => {
+                inspectDescriptionForCategory(e.target.value);
+            });
+
+            // Modal Radio Changes
+            document.querySelectorAll('input[name="radioModalType"]').forEach(r => {
+                r.addEventListener('change', repopulateModalCategoryDropdown);
+            });
+
+            // Form Submissions
+            document.getElementById('formTransactionModal').addEventListener('submit', (e) => {
+                e.preventDefault();
+                saveModalTransaction();
+            });
+
+            document.getElementById('formStudentProfileModal').addEventListener('submit', (e) => {
+                e.preventDefault();
+                userState.name = document.getElementById('profileNameInput').value;
+                userState.academicYear = document.getElementById('profileAcademicYearSelect').value;
+                userState.monthlyAllowance = parseFloat(document.getElementById('profileAllowanceInput').value) || 0;
+                userState.savingsGoal = parseFloat(document.getElementById('profileSavingsGoalInput').value) || 0;
+                saveApplicationState();
+                syncUserProfileFields();
+                renderDashboardExecutiveMetrics();
+                bootstrap.Modal.getInstance(document.getElementById('modalStudentProfile')).hide();
+                showNotificationToast("Student profile updated!");
+            });
+
+            document.getElementById('formUpdateBudgets').addEventListener('submit', (e) => {
+                e.preventDefault();
+                userState.overallBudgetCap = parseFloat(document.getElementById('budgetCapInput').value) || 380;
+                userState.savingsGoal = parseFloat(document.getElementById('savingsGoalInput').value) || 90;
+                userState.monthlyAllowance = parseFloat(document.getElementById('allowanceBaselineInput').value) || 450;
+                saveApplicationState();
+                syncUserProfileFields();
+                renderDashboardExecutiveMetrics();
+                renderCategoryBudgetMeters();
+                showNotificationToast("Budget limits and savings target saved!");
+            });
+
+            document.getElementById('formCreateCustomCategory').addEventListener('submit', (e) => {
+                e.preventDefault();
+                handleCreateCustomCategory();
+            });
+
+            document.getElementById('formStudentPersonalNote').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const title = document.getElementById('inputNoteTitle').value.trim();
+                const text = document.getElementById('inputNoteBody').value.trim();
+                if (title) {
+                    pinnedTipsList.unshift({ id: Date.now(), title, text, date: new Date().toISOString().split('T')[0] });
+                    saveApplicationState();
+                    renderPinnedCards();
+                    document.getElementById('formStudentPersonalNote').reset();
+                    bootstrap.Modal.getInstance(document.getElementById('modalCreatePersonalNote')).hide();
+                    showNotificationToast("Note saved to Bookmarks!");
+                }
+            });
+
+            document.getElementById('formAdminAnnouncement').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const title = document.getElementById('inputAnnTitle').value.trim();
+                const content = document.getElementById('inputAnnContent').value.trim();
+                const priority = document.getElementById('selectAnnPriority').value;
+                announcementsList.unshift({ id: Date.now(), title, content, priority, active: true });
+                saveApplicationState();
+                renderAnnouncementsTopBanner();
+                renderAdminSubsystem();
+                document.getElementById('formAdminAnnouncement').reset();
+                bootstrap.Modal.getInstance(document.getElementById('modalCreateAnnouncement')).hide();
+                showNotificationToast("Broadcast announcement published!");
+            });
+
+            // Live Filters & Search
+            document.getElementById('txtSearchTransactions').addEventListener('input', renderTransactionsListTable);
+            document.getElementById('selectFilterType').addEventListener('change', renderTransactionsListTable);
+            document.getElementById('selectFilterCategory').addEventListener('change', renderTransactionsListTable);
+
+            // Sandbox AI Tester
+            document.getElementById('txtAiTestInput').addEventListener('input', (e) => {
+                const text = e.target.value;
+                const result = document.getElementById('badgeAiTestCat');
+                const conf = document.getElementById('badgeAiTestConf');
+
+                if (!text || text.trim().length === 0) {
+                    result.innerText = 'Waiting for input...';
+                    result.className = 'badge bg-secondary';
+                    conf.innerText = '0%';
+                    return;
+                }
+
+                const clean = text.toLowerCase();
+                let match = null;
+                let c = 0;
+
+                for (let r of learnedRulesList) {
+                    if (clean.includes(r.keyword.toLowerCase())) {
+                        match = r.category;
+                        c = 99;
+                        break;
+                    }
+                }
+
+                if (!match) {
+                    for (let k in BASE_AI_KEYWORDS) {
+                        if (clean.includes(k)) {
+                            match = BASE_AI_KEYWORDS[k];
+                            c = 94;
+                            break;
+                        }
+                    }
+                }
+
+                if (match) {
+                    result.innerText = match;
+                    result.className = 'badge bg-warning text-dark fw-bold';
+                    conf.innerText = `${c}% Confidence`;
+                } else {
+                    result.innerText = 'Miscellaneous / Custom';
+                    result.className = 'badge bg-info text-white';
+                    conf.innerText = '50% (Default Fallback)';
+                }
+            });
+        }
+
+        /**
+         * ========================================================================
+         * 18. NOTIFICATION TOAST UTILITY
+         * ========================================================================
+         */
+        function showNotificationToast(message) {
+            const toastDiv = document.createElement('div');
+            toastDiv.className = 'position-fixed bottom-0 end-0 p-3';
+            toastDiv.style.zIndex = '9999';
+            toastDiv.innerHTML = `
+                <div class="toast align-items-center text-bg-dark border-0 show shadow-lg" role="alert">
+                    <div class="d-flex">
+                        <div class="toast-body">
+                            <i class="fa-solid fa-brands fa-hive text-warning me-2"></i> ${message}
+                        </div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(toastDiv);
+            setTimeout(() => toastDiv.remove(), 3500);
+        }
+    </script>
+</body>
+</html>

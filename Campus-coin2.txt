@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Coin - Budget Bee</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        :root {
+            --bee-yellow: #ffc107;
+            --bee-amber: #ff9800;
+            --bee-dark: #1e232a;
+            --bg-light: #f3f6f9;
+            --card-bg: #ffffff;
+            --text-main: #2b3674;
+            --text-muted: #a3edbb;
+            --border-radius: 16px;
+        }
+
+        body.dark-mode {
+            --bg-light: #121418;
+            --card-bg: #1e232a;
+            --text-main: #ffffff;
+            --text-muted: #8c98a4;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-main);
+            transition: all 0.3s ease;
+        }
+
+        /* Navbar */
+        .navbar-custom {
+            background: var(--card-bg);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            padding: 12px 24px;
+        }
+
+        .nav-link-custom {
+            color: var(--text-main);
+            font-weight: 600;
+            margin: 0 10px;
+            text-decoration: none;
+        }
+
+        .nav-link-custom.active {
+            color: var(--bee-amber);
+        }
+
+        /* Hero Banner */
+        .hero-banner {
+            background: linear-gradient(135deg, #e3f2fd 0%, #fff8e1 100%);
+            border-radius: var(--border-radius);
+            padding: 24px;
+            position: relative;
+            border: 1px solid rgba(255, 193, 7, 0.2);
+        }
+
+        body.dark-mode .hero-banner {
+            background: linear-gradient(135deg, #1c2834 0%, #2a2517 100%);
+        }
+
+        .btn-bee {
+            background-color: #2b2b2b;
+            color: #ffffff;
+            border-radius: 20px;
+            padding: 8px 20px;
+            font-weight: 600;
+            border: none;
+        }
+
+        .btn-bee:hover {
+            background-color: var(--bee-amber);
+            color: #fff;
+        }
+
+        /* Dashboard Cards */
+        .dash-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            border: 1px solid rgba(0,0,0,0.04);
+            height: 100%;
+        }
+
+        .dash-card-title {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--text-main);
+        }
+
+        /* Quick Log Buttons */
+        .btn-quick-income {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            border: 1px solid #c8e6c9;
+            border-radius: 12px;
+            font-weight: 600;
+            padding: 10px;
+            width: 100%;
+        }
+
+        .btn-quick-expense {
+            background-color: #ffebee;
+            color: #c62828;
+            border: 1px solid #ffcdd2;
+            border-radius: 12px;
+            font-weight: 600;
+            padding: 10px;
+            width: 100%;
+        }
+
+        /* Accessibility Toolbar */
+        .acc-toolbar {
+            background: rgba(0,0,0,0.05);
+            border-radius: 20px;
+            padding: 4px 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP NAVIGATION BAR -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="#" style="color: var(--text-main)">
+                <i class="fa-solid fa-brands fa-hive text-warning fs-3 me-2"></i> Campus Coin
+            </a>
+
+            <div class="d-none d-md-flex align-items-center mx-auto">
+                <a href="#" class="nav-link-custom active">Dashboard</a>
+                <a href="#" class="nav-link-custom">Wallet</a>
+                <a href="#" class="nav-link-custom">Reports</a>
+                <a href="#" class="nav-link-custom">Analytics</a>
+                <a href="#" class="nav-link-custom">Smart Budget</a>
+            </div>
+
+            <div class="d-flex align-items-center gap-3">
+                <!-- Accessibility Controls (Dark Mode & Font Size) -->
+                <div class="acc-toolbar d-flex align-items-center gap-2">
+                    <button class="btn btn-sm p-0" id="darkModeToggle" title="Toggle Theme">
+                        <i class="fa-solid fa-moon fs-5 text-warning" id="darkIcon"></i>
+                    </button>
+                    <button class="btn btn-sm fw-bold p-0 ms-2" id="fontInc">A+</button>
+                    <button class="btn btn-sm fw-bold p-0 ms-1" id="fontDec">A-</button>
+                </div>
+
+                <!-- User Profile & Login Modal Trigger -->
+                <button class="btn btn-outline-warning btn-sm rounded-pill fw-bold" data-bs-toggle="modal" data-bs-target="#authModal" id="userBtn">
+                    <i class="fa-solid fa-user me-1"></i> Login / Sign Up
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTAINER -->
+    <div class="container my-4">
+
+        <!-- REAL TIME ALERTS -->
+        <div id="alertArea"></div>
+
+        <!-- HERO BRANDING BANNER -->
+        <div class="hero-banner mb-4 d-flex justify-content-between align-items-center">
+            <div>
+                <h4 class="fw-bold mb-1">BUDGET BEE: Next-Generation Campus Finance.</h4>
+                <p class="text-muted small mb-3">Your personalized, AI-driven budgeting assistant. Smart management, secure saving!</p>
+                <button class="btn btn-bee btn-sm" data-bs-toggle="modal" data-bs-target="#budgetGoalModal">Start Saving</button>
+            </div>
+            <div class="d-none d-md-block text-end">
+                <i class="fa-solid fa-bee fs-1 text-warning me-3"></i>
+                <i class="fa-solid fa-jar-wheat fs-2 text-warning"></i>
+            </div>
+        </div>
+
+        <!-- ROW 1: MONTHLY OVERVIEW CHART & AI INSIGHTS / QUICK LOG -->
+        <div class="row g-4 mb-4">
+            <!-- Monthly Overview Bar Chart -->
+            <div class="col-lg-7">
+                <div class="dash-card">
+                    <div class="dash-card-title d-flex justify-content-between align-items-center">
+                        <span>Monthly Overview</span>
+                        <span class="small text-muted"><i class="fa-solid fa-circle text-success me-1"></i>Income <i class="fa-solid fa-circle text-danger ms-2 me-1"></i>Expense</span>
+                    </div>
+                    <div style="height: 220px;">
+                        <canvas id="monthlyChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Insights & Quick Log -->
+            <div class="col-lg-5">
+                <div class="dash-card d-flex flex-column justify-content-between">
+                    <!-- AI Insight Box -->
+                    <div class="p-3 mb-3" style="background: rgba(255, 193, 7, 0.1); border-radius: 12px; border-left: 4px solid var(--bee-amber);">
+                        <div class="d-flex align-items-center mb-1">
+                            <i class="fa-solid fa-robot text-warning me-2"></i>
+                            <strong class="small">Bee Alert / AI Insight</strong>
+                        </div>
+                        <p id="aiText" class="small mb-0 text-secondary">Dining spending up 15%! Try the campus mess for affordable options.</p>
+                    </div>
+
+                    <!-- Quick Log Section -->
+                    <div>
+                        <div class="dash-card-title mb-2">Quick Log</div>
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <button class="btn btn-quick-income" data-bs-toggle="modal" data-bs-target="#transModal" onclick="setTransType('income')">
+                                    <i class="fa-solid fa-jar me-1"></i> Add Income
+                                </button>
+                            </div>
+                            <div class="col-6">
+                                <button class="btn btn-quick-expense" data-bs-toggle="modal" data-bs-target="#transModal" onclick="setTransType('expense')">
+                                    <i class="fa-solid fa-receipt me-1"></i> Add Expense
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ROW 2: RECENT TRANSACTIONS, SMART SAVING GOALS & TOP CATEGORIES -->
+        <div class="row g-4">
+
+            <!-- Recent Transactions Table -->
+            <div class="col-lg-4">
+                <div class="dash-card">
+                    <div class="dash-card-title">Recent Transactions</div>
+                    <div class="table-responsive" style="max-height: 200px; overflow-y: auto;">
+                        <table class="table table-borderless table-sm align-middle">
+                            <tbody id="recentTransBody">
+                                <!-- Dynamic Entries -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Smart Saving Goals & Progress -->
+            <div class="col-lg-4">
+                <div class="dash-card">
+                    <div class="dash-card-title d-flex justify-content-between">
+                        <span>Smart Saving Goals</span>
+                        <span id="goalPercentText" class="small fw-bold text-warning">0%</span>
+                    </div>
+                    <div class="mb-3">
+                        <label class="small text-muted mb-1">Monthly Budget Allocation</label>
+                        <div class="progress" style="height: 12px; border-radius: 10px;">
+                            <div id="goalProgressBar" class="progress-bar bg-warning" role="progressbar" style="width: 0%;"></div>
+                        </div>
+                        <div class="d-flex justify-content-between small text-muted mt-1">
+                            <span>Spent: $<span id="spentVal">0</span></span>
+                            <span>Cap: $<span id="capVal">300</span></span>
+                        </div>
+                    </div>
+                    <button class="btn btn-sm btn-outline-dark w-100 rounded-pill fw-bold" data-bs-toggle="modal" data-bs-target="#budgetGoalModal">Adjust Limit</button>
+                </div>
+            </div>
+
+            <!-- Top Category Donut Chart -->
+            <div class="col-lg-4">
+                <div class="dash-card">
+                    <div class="dash-card-title">This Month's Top Category</div>
+                    <div style="height: 160px;" class="d-flex justify-content-center">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MODAL 1: AUTHENTICATION (LOGIN / SIGN UP) -->
+    <div class="modal fade" id="authModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4 p-3">
+                <div class="modal-header border-0">
+                    <h5 class="fw-bold"><i class="fa-solid fa-user-shield text-warning me-2"></i>Student Portal Login</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Student Email</label>
+                            <input type="email" id="userEmail" class="form-control" required placeholder="student@campus.edu">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Password</label>
+                            <input type="password" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-warning w-100 rounded-pill fw-bold">Login / Register</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: ADD TRANSACTION -->
+    <div class="modal fade" id="transModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4 p-3">
+                <div class="modal-header border-0">
+                    <h5 class="fw-bold"><i class="fa-solid fa-pen-to-square text-warning me-2"></i>Log Entry</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="transForm">
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Type</label>
+                            <select id="modalTransType" class="form-select">
+                                <option value="expense">Expense</option>
+                                <option value="income">Income</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Description</label>
+                            <input type="text" id="transDesc" class="form-control" placeholder="e.g. Canteen, Bus, Books" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Category</label>
+                            <select id="transCat" class="form-select">
+                                <option value="Food">Food</option>
+                                <option value="Transport">Transport</option>
+                                <option value="Rent">Rent</option>
+                                <option value="Academics">Academics</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Amount ($)</label>
+                            <input type="number" step="0.01" id="transAmt" class="form-control" placeholder="0.00" required>
+                        </div>
+                        <button type="submit" class="btn btn-warning w-100 rounded-pill fw-bold">Save Transaction</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: ADJUST BUDGET CAP -->
+    <div class="modal fade" id="budgetGoalModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4 p-3">
+                <div class="modal-header border-0">
+                    <h5 class="fw-bold"><i class="fa-solid fa-bullseye text-warning me-2"></i>Set Monthly Cap</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Monthly Budget Limit ($)</label>
+                        <input type="number" id="budgetCapInput" class="form-control" value="300">
+                    </div>
+                    <button id="saveCapBtn" class="btn btn-warning w-100 rounded-pill fw-bold">Update Cap</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap & jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // APP STATE
+        let transactions = JSON.parse(localStorage.getItem('bc_trans')) || [
+            { id: 1, type: 'income', desc: 'Allowance', cat: 'Other', amt: 500, date: '2026-09-01' },
+            { id: 2, type: 'expense', desc: 'Campus Mess', cat: 'Food', amt: 120, date: '2026-09-05' },
+            { id: 3, type: 'expense', desc: 'Bus Pass', cat: 'Transport', amt: 45, date: '2026-09-10' },
+            { id: 4, type: 'expense', desc: 'Hostel Rent', cat: 'Rent', amt: 100, date: '2026-09-15' }
+        ];
+        let budgetCap = parseFloat(localStorage.getItem('bc_cap')) || 300.00;
+        let isDark = localStorage.getItem('bc_dark') === 'true';
+        let fontSize = parseInt(localStorage.getItem('bc_font')) || 16;
+
+        let monthlyChart, categoryChart;
+
+        $(document).ready(function() {
+            applyTheme();
+            initCharts();
+            renderDashboard();
+
+            // ACCESSIBILITY HANDLERS
+            $('#darkModeToggle').click(function() {
+                isDark = !isDark;
+                localStorage.setItem('bc_dark', isDark);
+                applyTheme();
+            });
+
+            $('#fontInc').click(function() {
+                if(fontSize < 20) { fontSize += 1; updateFont(); }
+            });
+
+            $('#fontDec').click(function() {
+                if(fontSize > 13) { fontSize -= 1; updateFont(); }
+            });
+
+            // AUTH HANDLER
+            $('#loginForm').submit(function(e) {
+                e.preventDefault();
+                let name = $('#userEmail').val().split('@')[0];
+                $('#userBtn').html(`<i class="fa-solid fa-user-check me-1"></i> ${name}`);
+                bootstrap.Modal.getInstance($('#authModal')).hide();
+            });
+
+            // TRANSACTION SUBMIT
+            $('#transForm').submit(function(e) {
+                e.preventDefault();
+                let newT = {
+                    id: Date.now(),
+                    type: $('#modalTransType').val(),
+                    desc: $('#transDesc').val(),
+                    cat: $('#transCat').val(),
+                    amt: parseFloat($('#transAmt').val()),
+                    date: new Date().toISOString().split('T')[0]
+                };
+                transactions.push(newT);
+                localStorage.setItem('bc_trans', JSON.stringify(transactions));
+                bootstrap.Modal.getInstance($('#transModal')).hide();
+                renderDashboard();
+                $('#transDesc').val('');
+                $('#transAmt').val('');
+            });
+
+            // BUDGET CAP SAVE
+            $('#saveCapBtn').click(function() {
+                budgetCap = parseFloat($('#budgetCapInput').val()) || 300;
+                localStorage.setItem('bc_cap', budgetCap);
+                bootstrap.Modal.getInstance($('#budgetGoalModal')).hide();
+                renderDashboard();
+            });
+        });
+
+        function setTransType(type) {
+            $('#modalTransType').val(type);
+        }
+
+        function updateFont() {
+            $('body').css('font-size', fontSize + 'px');
+            localStorage.setItem('bc_font', fontSize);
+        }
+
+        function applyTheme() {
+            updateFont();
+            if(isDark) {
+                $('body').addClass('dark-mode');$('#darkIcon').removeClass('fa-moon').addClass('fa-sun');
+            } else {
+                $('body').removeClass('dark-mode');$('#darkIcon').removeClass('fa-sun').addClass('fa-moon');
+            }
+        }
+
+        // INIT CHART.JS GRAPHS
+        function initCharts() {
+            // 1. Monthly Overview Bar Chart
+            const ctx1 = document.getElementById('monthlyChart').getContext('2d');
+            monthlyChart = new Chart(ctx1, {
+                type: 'bar',
+                data: {
+                    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+                    datasets: [
+                        { label: 'Income', data: [250, 150, 200, 300], backgroundColor: '#81c784', borderRadius: 6 },
+                        { label: 'Expense', data: [80, 120, 90, 110], backgroundColor: '#e57373', borderRadius: 6 }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+
+            // 2. Top Category Donut Chart
+            const ctx2 = document.getElementById('categoryChart').getContext('2d');
+            categoryChart = new Chart(ctx2, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Food', 'Transport', 'Rent', 'Other'],
+                    datasets: [{
+                        data: [120, 45, 100, 30],
+                        backgroundColor: ['#ffc107', '#42a5f5', '#66bb6a', '#ffa726']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'right' } }
+                }
+            });
+        }
+
+        // RENDER DATA & DASHBOARD METRICS
+        function renderDashboard() {
+            let totalExp = 0;
+            let catTotals = { Food: 0, Transport: 0, Rent: 0, Academics: 0, Other: 0 };
+            let tbody = $('#recentTransBody').empty();
+
+            transactions.slice().reverse().forEach(t => {
+                if(t.type === 'expense') {
+                    totalExp += t.amt;
+                    catTotals[t.cat] = (catTotals[t.cat] || 0) + t.amt;
+                }
+
+                tbody.append(`
+                    <tr>
+                        <td><i class="fa-solid fa-circle-dot text-warning me-1"></i> ${t.desc}</td>
+                        <td class="text-muted small">${t.cat}</td>
+                        <td class="fw-bold text-end ${t.type==='income'?'text-success':'text-danger'}">
+                            ${t.type==='income'?'+':'-'}$${t.amt.toFixed(2)}
+                        </td>
+                    </tr>
+                `);
+            });
+
+            // Update Goal Progress Bar
+            $('#spentVal').text(totalExp.toFixed(0));
+            $('#capVal').text(budgetCap.toFixed(0));
+            let pct = Math.min((totalExp / budgetCap) * 100, 100);
+            $('#goalProgressBar').css('width', pct + '%');
+            $('#goalPercentText').text(pct.toFixed(0) + '%');
+
+            // Alerts & AI Insight
+            let alertBox = $('#alertArea').empty();
+            if(totalExp >= budgetCap) {
+                $('#goalProgressBar').removeClass('bg-warning').addClass('bg-danger');
+                alertBox.html(`
+                    <div class="alert alert-danger alert-dismissible fade show fw-bold mb-3" role="alert">
+                        <i class="fa-solid fa-triangle-exclamation me-2"></i> Monthly Expense Cap Exceeded!
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                `);
+            } else {
+                $('#goalProgressBar').removeClass('bg-danger').addClass('bg-warning');
+            }
+
+            // Update Doughnut Chart Data
+            categoryChart.data.datasets[0].data = [
+                catTotals.Food, catTotals.Transport, catTotals.Rent, catTotals.Academics + catTotals.Other
+            ];
+            categoryChart.update();
+        }
+    </script>
+</body>
+</html>
